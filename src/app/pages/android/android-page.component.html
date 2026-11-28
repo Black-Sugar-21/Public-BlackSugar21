@@ -20,6 +20,13 @@
       </div>
     }
 
+  @if (showShare && qrSrc()) {
+      <div class="and__card and__qr" data-view="qr">
+        <img [src]="qrSrc()" [alt]="t('android.qr.alt')" width="160" height="160" />
+        <div><h2>{{ t('android.qr.t') }}</h2><p>{{ t('android.qr.b') }}</p><p class="and__muted and__url">{{ pageUrlText }}</p></div>
+      </div>
+    }
+
     @switch (view()) {
       @case ('request') {
         <div class="and__card and__ask" data-view="request">
@@ -102,12 +109,6 @@
     @if (testerUrl && !asking) {
     <p class="and__play"><a data-test="android-tester" [href]="testerUrl" rel="noopener">{{ t('android.testing.link') }}</a></p>
   }
-  @if (showShare && qrSrc()) {
-      <div class="and__card and__qr" data-view="qr">
-        <img [src]="qrSrc()" [alt]="t('android.qr.alt')" width="160" height="160" />
-        <div><h2>{{ t('android.qr.t') }}</h2><p>{{ t('android.qr.b') }}</p><p class="and__muted and__url">{{ pageUrlText }}</p></div>
-      </div>
-    }
     @if (showTestflight && view() !== 'neutral') {
       <div class="and__card and__ios" data-view="ios">
         <p>{{ t('android.ios.b') }}</p>
