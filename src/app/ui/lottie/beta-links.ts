@@ -28,13 +28,31 @@ export function safeAppDistribution(value: unknown): string | null {
   if (!href) return null;
   try {
     const u = new URL(href);
-    return u.protocol === 'https:' && u.hostname === 'appdistribution.firebase.dev' ? href : null;
+    return u.protocol === 'https:' && (u.hostname === 'appdistribution.firebase.dev' || u.hostname === 'appdistribution.firebase.google.com') ? href : null;
   } catch {
     return null;
   }
 }
 
+/** Google Play: solo https y solo el host play.google.com. */
+export function safeGooglePlay(value: unknown): string | null {
+  const href = safeLink(value);
+  if (!href) return null;
+  try {
+    const u = new URL(href);
+    return u.protocol === 'https:' && u.hostname === 'play.google.com' ? href : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Enlace de prueba Android: Google Play manda; Firebase App Distribution es el respaldo opcional. */
+export function androidTesterLink(cards: BetaCard[] = betaCards()): string | null {
+  const of = (key: BetaChannel) => cards.find((c) => c.key === key)?.href ?? null;
+  return of('googlePlay') ?? of('appDistribution');
+}
+
 /** Cards built from src/beta-links.json (or any object with the same keys, for tests). */
 export function betaCards(source: Partial<Record<BetaChannel, unknown>> = BETA as Partial<Record<BetaChannel, unknown>>): BetaCard[] {
-  return BETA_CHANNELS.map((key) => ({ key, href: key === 'testflight' ? safeTestflight(source[key]) : key === 'appDistribution' ? safeAppDistribution(source[key]) : safeLink(source[key]) }));
+  return BETA_CHANNELS.map((key) => ({ key, href: key === 'testflight' ? safeTestflight(source[key]) : key === 'appDistribution' ? safeAppDistribution(source[key]) : key === 'googlePlay' ? safeGooglePlay(source[key]) : safeLink(source[key]) }));
 }

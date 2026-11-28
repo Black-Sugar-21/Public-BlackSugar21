@@ -81,13 +81,12 @@ describe('AndroidPageComponent · vistas', () => {
     expect(el.querySelector('[data-view=neutral] a')).toBeNull();
   });
 
-  it('Google Play público gana sobre la descarga directa y no pide latest.json', async () => {
-    const spy = vi.fn(happy);
-    const { f, el, cmp } = make({ play: 'https://play.google.com/store/apps/details?id=x', fetch: spy });
+  it('el enlace de Google Play va arriba y la descarga directa queda de segunda opción', async () => {
+    const { f, el, cmp } = make({ play: 'https://play.google.com/store/apps/details?id=x' });
     await flush(f);
-    expect(cmp.view()).toBe('play');
-    expect(el.querySelector('[data-view=play] a')?.getAttribute('href')).toContain('play.google.com');
-    expect(spy).not.toHaveBeenCalled();
+    expect(cmp.view()).toBe('ready');
+    expect(el.querySelector('[data-test=android-tester]')?.getAttribute('href')).toContain('play.google.com');
+    expect(el.querySelector('a[download]')).not.toBeNull();
   });
 
   it('dentro de otra app pide abrir en Chrome y deja copiar el enlace', async () => {

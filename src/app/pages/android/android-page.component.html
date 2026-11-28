@@ -8,15 +8,22 @@
     <header class="and__head">
       <div>
         <p class="and__kicker">Black Sugar 21</p>
-        <h1>{{ t(asking ? 'android.ask.t' : 'android.title') }}</h1>
-        <p class="and__lead">{{ t(asking ? 'android.ask.b' : 'android.lead') }}</p>
+        <h1>{{ t(onlyAsk ? 'android.ask.t' : 'android.title') }}</h1>
+        <p class="and__lead">{{ t(onlyAsk ? 'android.ask.b' : 'android.lead') }}</p>
       </div>
     </header>
+
+    @if (testerUrl) {
+      <div class="and__card and__ask" data-view="tester">
+        <a class="and__btn" data-test="android-tester" [href]="testerUrl" rel="noopener">{{ t(testerIsPlay ? 'android.testing.cta' : 'android.testing.dist') }}</a>
+        <p class="and__muted">{{ t('android.testing.note') }}</p>
+      </div>
+    }
 
     @switch (view()) {
       @case ('request') {
         <div class="and__card and__ask" data-view="request">
-          <a class="and__btn" [href]="requestUrl">{{ t('android.ask.cta') }}</a>
+          <a class="and__btn" [class.and__btn--ghost]="!!testerUrl" [href]="requestUrl">{{ t('android.ask.cta') }}</a>
           <p class="and__muted"><bdi dir="ltr">{{ emailParts[0] }}@<wbr />{{ emailParts[1] }}</bdi></p>
         </div>
       }
@@ -31,13 +38,6 @@
           <h2>{{ t('android.neutral.t') }}</h2>
           <p>{{ t('android.neutral.b') }}</p>
           @if (testflightUrl) { <a class="and__btn and__btn--ghost" [href]="testflightUrl" rel="noopener">{{ t('android.ios.cta') }}</a> }
-        </div>
-      }
-      @case ('play') {
-        <div class="and__card" data-view="play">
-          <h2>{{ t('android.play.t') }}</h2>
-          <p>{{ t('android.play.b') }}</p>
-          <a class="and__btn" [href]="playUrl" rel="noopener">{{ t('android.play.cta') }}</a>
         </div>
       }
       @case ('inApp') {
@@ -75,8 +75,8 @@
         <div class="and__card" data-view="ready">
           <p class="and__ver">{{ versionText() }}</p>
           @if (dateText()) { <p class="and__muted">{{ t('android.updated', { date: '\u2068' + dateText() + '\u2069' }) }}</p> }
-          @if (onAndroid) {
-            <a class="and__btn" [href]="apkHref()" download>{{ t('android.download') }}</a>
+          @if (onAndroid || testerUrl) {
+            <a class="and__btn" [class.and__btn--ghost]="!!testerUrl" [href]="apkHref()" download>{{ t(testerUrl ? 'android.direct' : 'android.download') }}</a>
           }
           <details class="and__check">
             <summary>{{ t('android.checkT') }}</summary>
