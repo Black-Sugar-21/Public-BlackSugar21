@@ -7,7 +7,7 @@ export type AndroidMode = 'solicitud' | 'descarga';
  * ÚNICO INTERRUPTOR de Android del sitio. Para reactivar la descarga directa, cambia esta línea a `'descarga'`
  * (solo con un APK que abra: sin la protección automática de Google Play).
  */
-export const ANDROID_MODE: AndroidMode = 'solicitud';
+export const ANDROID_MODE: AndroidMode = 'descarga';
 
 /** Camino de solicitud: correo con asunto. */
 export const ANDROID_REQUEST_EMAIL = 'hello@blacksugar21.com';

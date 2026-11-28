@@ -13,7 +13,7 @@
       </div>
     </header>
 
-    @if (testerUrl) {
+    @if (testerUrl && asking) {
       <div class="and__card and__ask" data-view="tester">
         <a class="and__btn" data-test="android-tester" [href]="testerUrl" rel="noopener">{{ t(testerIsPlay ? 'android.testing.cta' : 'android.testing.dist') }}</a>
         <p class="and__muted">{{ t('android.testing.note') }}</p>
@@ -73,11 +73,11 @@
       }
       @case ('ready') {
         <div class="and__card" data-view="ready">
-          <p class="and__ver">{{ versionText() }}</p>
-          @if (dateText()) { <p class="and__muted">{{ t('android.updated', { date: '\u2068' + dateText() + '\u2069' }) }}</p> }
-          @if (onAndroid || testerUrl) {
-            <a class="and__btn" [class.and__btn--ghost]="!!testerUrl" [href]="apkHref()" download>{{ t(testerUrl ? 'android.direct' : 'android.download') }}</a>
+          @if (onAndroid) {
+            <a class="and__btn and__btn--big" [href]="apkHref()" download>{{ t('android.download') }}</a>
           }
+          <p class="and__ver and__muted">{{ versionText() }}</p>
+          @if (dateText()) { <p class="and__muted">{{ t('android.updated', { date: '\u2068' + dateText() + '\u2069' }) }}</p> }
           <details class="and__check">
             <summary>{{ t('android.checkT') }}</summary>
             <p>{{ t('android.checkB') }}</p>
@@ -92,12 +92,17 @@
                 <li><span class="and__n" aria-hidden="true">{{ i + 1 }}</span><div><strong>{{ t('android.steps.' + s + '.t') }}</strong><p>{{ t('android.steps.' + s + '.b') }}</p></div></li>
               }
             </ol>
+            <p class="and__muted">{{ t('android.reinstall') }}</p>
           </div>
         }
       }
     }
 
-    @if (showShare && qrSrc()) {
+
+    @if (testerUrl && !asking) {
+    <p class="and__play"><a data-test="android-tester" [href]="testerUrl" rel="noopener">{{ t('android.testing.link') }}</a></p>
+  }
+  @if (showShare && qrSrc()) {
       <div class="and__card and__qr" data-view="qr">
         <img [src]="qrSrc()" [alt]="t('android.qr.alt')" width="160" height="160" />
         <div><h2>{{ t('android.qr.t') }}</h2><p>{{ t('android.qr.b') }}</p><p class="and__muted and__url">{{ pageUrlText }}</p></div>

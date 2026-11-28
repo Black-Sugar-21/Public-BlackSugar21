@@ -282,14 +282,14 @@ describe('AndroidPageComponent · textos, idiomas y SEO', () => {
 describe('AndroidPageComponent · interruptor «solicitud» / «descarga»', () => {
   afterEach(() => TestBed.resetTestingModule());
 
-  it('por defecto el sitio está en «solicitud»', () => {
-    expect(ANDROID_MODE).toBe('solicitud');
+  it('por defecto el sitio está en «descarga»', () => {
+    expect(ANDROID_MODE).toBe('descarga');
   });
 
   it('solicitud: solo «Pide acceso» por correo; no lee latest.json ni ofrece descarga, QR o pasos', async () => {
     for (const ua of [UA.android13, UA.android7, UA.facebook, UA.iphone, UA.mac, UA.bot]) {
       const calls: string[] = [];
-      const { f, el, cmp } = make({ ua, mode: 'defecto', tf: 'https://testflight.apple.com/join/x', fetch: async (url, init) => { calls.push(url); return happy(url, init); } });
+      const { f, el, cmp } = make({ ua, mode: 'solicitud', tf: 'https://testflight.apple.com/join/x', fetch: async (url, init) => { calls.push(url); return happy(url, init); } });
       await flush(f);
       expect(cmp.view()).toBe('request');
       expect(el.querySelector('h1')?.textContent?.trim()).toBe('Android: pide acceso');

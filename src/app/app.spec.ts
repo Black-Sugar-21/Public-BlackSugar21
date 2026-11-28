@@ -63,7 +63,7 @@ describe('App', () => {
     }
   });
 
-  it('Android por defecto («solicitud»): los tres botones llevan a /android con «Versión de prueba», sin .apk', async () => {
+  it('Android por defecto («descarga»): los tres botones llevan a /android con «Descarga directa»', async () => {
     TestBed.inject(TranslationService).setLanguage('es');
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
@@ -72,20 +72,18 @@ describe('App', () => {
     expect(btns.length).toBe(3);
     for (const b of btns) {
       expect(b.getAttribute('target')).toBeNull();
-      expect(b.querySelector('strong')?.textContent?.trim()).toBe('Android');
-      expect(b.querySelector('small')?.textContent?.trim()).toBe('Versión de prueba');
+      expect(b.querySelector('small')?.textContent?.trim()).toBe('Descarga directa');
     }
-    expect(el.querySelector(`a[href="${ANDROID_REQUEST_URL}"], a[href*=".apk"]`)).toBeNull();
+    expect(el.querySelector(`a[href="${ANDROID_REQUEST_URL}"]`)).toBeNull();
   });
 
-  it('Android con «descarga»: los tres botones vuelven a /android', async () => {
-    TestBed.overrideProvider(ANDROID_SITE_MODE, { useValue: 'descarga' });
+  it('Android con «solicitud»: los botones siguen en /android con «Versión de prueba»', async () => {
+    TestBed.overrideProvider(ANDROID_SITE_MODE, { useValue: 'solicitud' });
     TestBed.inject(TranslationService).setLanguage('es');
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelectorAll('a[href="/android"]').length).toBe(3);
-    expect(el.querySelector(`a[href="${ANDROID_REQUEST_URL}"]`)).toBeNull();
     expect(el.querySelector('.tfcard a[href="/android"] small')?.textContent?.trim()).toBe('Versión de prueba');
   });
 

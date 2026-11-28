@@ -18,7 +18,7 @@ type ReleaseState =
  * Lo que muestra la página:
  * - `request`: modo «solicitud» (ver `android-mode.ts`): solo «Pide acceso», sin descarga ni lectura de `latest.json`;
  * - `neutral`: robots, TV, KaiOS… solo texto y enlaces, nunca un botón de descarga;
- * - con enlace de prueba: su botón va siempre arriba y la descarga directa (o «Pide acceso») queda de segunda opción;
+ * - con enlace de prueba: su botón va arriba en «solicitud»; en «descarga» es un enlace discreto bajo la descarga directa;
  * - `inApp`: Android dentro de otra app (las descargas suelen fallar) → abrir en Chrome;
  * - `tooOld`: Android menor al mínimo de la app;
  * - `offline` / `unavailable`: sin conexión, o `latest.json`/el APK faltan o no se leen;
@@ -77,8 +77,6 @@ export class AndroidPageComponent {
     const tooOld = (min: number | null) => this.onAndroid && androidTooOld(this.visitor.androidVersion, min ?? DEFAULT_MIN_ANDROID);
     if (state.status === 'ready') return tooOld(state.release.minAndroid) ? 'tooOld' : 'ready';
     if (state.status === 'idle' || state.status === 'loading') return 'loading';
-    // Con enlace de prueba y sin APK legible: solo ese enlace y «Pide acceso», nunca un botón roto.
-    if (this.testerUrl && !tooOld(null)) return 'request';
     // Sin manifiesto, un teléfono viejo igual oye por qué no puede instalar.
     if (tooOld(null)) return 'tooOld';
     return state.status === 'offline' ? 'offline' : 'unavailable';
@@ -110,7 +108,7 @@ export class AndroidPageComponent {
   }
 
   constructor() {
-    this.showShare = !this.asking && this.onComputer && !this.neutral;
+    this.showShare = !this.asking && (this.onComputer || this.platform === 'ios') && !this.neutral;
     this.showTestflight = !this.asking && !!this.testflightUrl && !this.onAndroid && !this.neutral;
     effect(() => {
       this.translate.currentLanguage();

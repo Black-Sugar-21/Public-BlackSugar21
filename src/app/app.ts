@@ -39,13 +39,13 @@ export class App implements OnInit, OnDestroy, AfterViewInit {
   /** Enlace de prueba (Google Play): con él, el botón Android lleva a /android en los dos modos. */
   protected readonly androidTester = androidTesterLink(this.beta);
   protected readonly androidToPage = !this.androidAsk || !!this.androidTester;
-  protected readonly androidSubKey = this.androidTester ? 'beta.btn_and_test' : this.androidAsk ? 'beta.btn_and_ask' : 'beta.btn_and_sub';
+  protected readonly androidSubKey = !this.androidAsk ? 'beta.btn_and_sub' : this.androidTester ? 'beta.btn_and_test' : 'beta.btn_and_ask';
   /** Botón Android: la página /android de este sitio; sin enlace de prueba y en «solicitud», el correo para pedir acceso. */
   protected readonly androidUrl: string = this.androidToPage ? '/android' : ANDROID_REQUEST_URL;
   /** Textos de la tarjeta según qué enlaces existan (ambos, solo iPhone o solo Android). */
   protected readonly dlKeys = this.testflightUrl && this.androidUrl
     ? { title: 'beta.both_title', sub: 'beta.both_sub' }
-    : this.androidUrl ? { title: this.androidAsk && !this.androidTester ? 'android.ask.t' : 'beta.ad_title', sub: this.androidTester ? 'beta.btn_and_test' : this.androidAsk ? 'beta.ad_sub_ask' : 'beta.ad_sub' } : { title: 'beta.tf_title', sub: 'beta.tf_sub' };
+    : this.androidUrl ? { title: this.androidAsk && !this.androidTester ? 'android.ask.t' : 'beta.ad_title', sub: this.androidTester && this.androidAsk ? 'beta.btn_and_test' : this.androidAsk ? 'beta.ad_sub_ask' : 'beta.ad_sub' } : { title: 'beta.tf_title', sub: 'beta.tf_sub' };
   protected readonly betaOthers = this.beta.filter((c) => c.key !== 'testflight' && c.key !== 'appDistribution' && !(c.key === 'googlePlay' && c.href?.includes('/apps/testing/')));
   protected readonly mobileMenuOpen = signal(false);
   protected readonly legalAge = signal(18);
