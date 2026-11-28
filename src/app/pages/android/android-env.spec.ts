@@ -26,9 +26,9 @@ describe('ANDROID_ENV (valores reales del navegador)', () => {
     expect(env.origin).toBe('');
   });
 
-  it('los enlaces de tienda salen de beta-links.json: TestFlight https, Google Play sin ficha todavía', () => {
+  it('los enlaces de tienda salen de beta-links.json: TestFlight https, Google Play de prueba', () => {
     const stores = TestBed.inject(ANDROID_STORES);
     expect(stores.testflight === null || stores.testflight.startsWith('https://testflight.apple.com/')).toBe(true);
-    expect(stores.googlePlay).toBeNull();
+    expect(stores.googlePlay).toBe('https://play.google.com/apps/testing/com.black.sugar21');
   });
 });

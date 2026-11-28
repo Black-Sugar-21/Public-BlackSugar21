@@ -8,6 +8,7 @@ import {
   AndroidRelease, DEFAULT_DOWNLOADS_PATH, DEFAULT_MIN_ANDROID, androidApkUrl, androidLatestUrl, formatApkSize, formatPublished, parseAndroidRelease,
 } from './android-release.util';
 import { androidTooOld, chromeIntentUrl, isComputer, readVisitor } from './android-visitor.util';
+import { safeAppDistribution, safeGooglePlay } from '../../ui/lottie/beta-links';
 
 type ReleaseState =
   | { readonly status: 'idle' | 'loading' | 'missing' | 'error' | 'offline' }
@@ -17,13 +18,13 @@ type ReleaseState =
  * Lo que muestra la página:
  * - `request`: modo «solicitud» (ver `android-mode.ts`): solo «Pide acceso», sin descarga ni lectura de `latest.json`;
  * - `neutral`: robots, TV, KaiOS… solo texto y enlaces, nunca un botón de descarga;
- * - `play`: Google Play ya es público y gana sobre la descarga directa;
+ * - con enlace de prueba: su botón va arriba en «solicitud»; en «descarga» es un enlace discreto bajo la descarga directa;
  * - `inApp`: Android dentro de otra app (las descargas suelen fallar) → abrir en Chrome;
  * - `tooOld`: Android menor al mínimo de la app;
  * - `offline` / `unavailable`: sin conexión, o `latest.json`/el APK faltan o no se leen;
  * - `ready`: hay versión publicada y su APK existe.
  */
-export type AndroidPageView = 'request' | 'loading' | 'neutral' | 'play' | 'inApp' | 'tooOld' | 'offline' | 'unavailable' | 'ready';
+export type AndroidPageView = 'request' | 'loading' | 'neutral' | 'inApp' | 'tooOld' | 'offline' | 'unavailable' | 'ready';
 
 const COPIED_MS = 2200;
 /** FSI/PDI: aísla cada dato (versión, tamaño, fecha) para que en árabe no se mezcle con el orden de la frase. */
@@ -52,7 +53,9 @@ export class AndroidPageComponent {
   /** Enlaces públicos de las tiendas, solo si existen de verdad (`src/beta-links.json`). */
   private readonly stores = inject(ANDROID_STORES);
   readonly testflightUrl = this.stores.testflight;
-  readonly playUrl = this.stores.googlePlay;
+  /** Enlace de prueba (Google Play, o App Distribution): solo https en esos hosts; cualquier otro se ignora. */
+  readonly testerUrl = safeGooglePlay(this.stores.googlePlay) ?? safeAppDistribution(this.stores.googlePlay);
+  readonly testerIsPlay = !!safeGooglePlay(this.testerUrl);
 
   readonly visitor = readVisitor(this.env);
   readonly platform = this.visitor.platform;
@@ -69,7 +72,6 @@ export class AndroidPageComponent {
   readonly view = computed<AndroidPageView>(() => {
     if (this.asking) return 'request';
     if (this.neutral) return 'neutral';
-    if (this.playUrl) return 'play';
     if (this.onAndroid && this.visitor.inAppBrowser) return 'inApp';
     const state = this.releaseState();
     const tooOld = (min: number | null) => this.onAndroid && androidTooOld(this.visitor.androidVersion, min ?? DEFAULT_MIN_ANDROID);
@@ -100,15 +102,20 @@ export class AndroidPageComponent {
   private copiedTimer: ReturnType<typeof setTimeout> | undefined;
   private loadId = 0;
 
+  /** Modo «solicitud» sin enlace de prueba: la página queda solo con «Pide acceso». */
+  get onlyAsk(): boolean {
+    return this.asking && !this.testerUrl;
+  }
+
   constructor() {
-    this.showShare = !this.asking && this.onComputer && !this.neutral;
+    this.showShare = !this.asking && (this.onComputer || this.platform === 'ios') && !this.neutral;
     this.showTestflight = !this.asking && !!this.testflightUrl && !this.onAndroid && !this.neutral;
     effect(() => {
       this.translate.currentLanguage();
-      this.seo.update({ title: this.t(this.asking ? 'android.ask.seoT' : 'android.seoT'), description: this.t(this.asking ? 'android.ask.b' : 'android.seoD'), url: this.pagePath });
+      this.seo.update({ title: this.t(this.onlyAsk ? 'android.ask.seoT' : 'android.seoT'), description: this.t(this.onlyAsk ? 'android.ask.b' : 'android.seoD'), url: this.pagePath });
     });
     effect(() => {
-      const wants = !this.asking && !this.neutral && !this.playUrl && !(this.onAndroid && this.visitor.inAppBrowser);
+      const wants = !this.asking && !this.neutral && !(this.onAndroid && this.visitor.inAppBrowser);
       if (wants && untracked(this.releaseState).status === 'idle') void this.loadRelease();
     });
     if (this.showShare) {

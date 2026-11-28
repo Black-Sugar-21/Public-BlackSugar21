@@ -3,11 +3,11 @@
   "checkedAt": "2026-10-10",
   "testflight": "https://testflight.apple.com/join/gSquX4CT",
   "appDistribution": null,
-  "googlePlay": null,
+  "googlePlay": "https://play.google.com/apps/testing/com.black.sugar21",
   "appStore": null,
   "todo": {
     "appDistribution": "OWNER: Firebase console (black-sugar21) > App Distribution > Testers & Groups > Invite links, if Android testers should join without a Google account in the Play internal track. Not listable by API.",
-    "googlePlay": "When com.black.sugar21 is public on Google Play. The Play INTERNAL test link in Remote Config (store_url_android) only works for listed testers, so it is not a public link; Android visitors keep the email request (tester modal).",
+    "googlePlay": "SET: closed/internal test opt-in link (invited accounts only). Replace with https://play.google.com/store/apps/details?id=com.black.sugar21 when the listing is public.",
     "appStore": "When the App Store version is live (ASC app 6756385489; the old id6756385489 in the code returns 404)."
   }
 }

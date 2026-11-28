@@ -1,6 +1,6 @@
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { LottieDirective } from './ui/lottie/lottie.directive';
-import { betaCards } from './ui/lottie/beta-links';
+import { androidTesterLink, betaCards } from './ui/lottie/beta-links';
 import { ANDROID_REQUEST_URL, ANDROID_SITE_MODE } from './pages/android/android-mode';
 import { Component, inject, signal, computed, effect, OnInit, OnDestroy, AfterViewInit, Inject, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
@@ -36,12 +36,17 @@ export class App implements OnInit, OnDestroy, AfterViewInit {
   /** Interruptor de Android (`pages/android/android-mode.ts`). */
   protected readonly androidAsk = inject(ANDROID_SITE_MODE) === 'solicitud';
   /** Botón Android: en «solicitud», el correo para pedir acceso; en «descarga», la página /android de este sitio. */
-  protected readonly androidUrl: string = this.androidAsk ? ANDROID_REQUEST_URL : '/android';
+  /** Enlace de prueba (Google Play): con él, el botón Android lleva a /android en los dos modos. */
+  protected readonly androidTester = androidTesterLink(this.beta);
+  protected readonly androidToPage = !this.androidAsk || !!this.androidTester;
+  protected readonly androidSubKey = !this.androidAsk ? 'beta.btn_and_sub' : this.androidTester ? 'beta.btn_and_test' : 'beta.btn_and_ask';
+  /** Botón Android: la página /android de este sitio; sin enlace de prueba y en «solicitud», el correo para pedir acceso. */
+  protected readonly androidUrl: string = this.androidToPage ? '/android' : ANDROID_REQUEST_URL;
   /** Textos de la tarjeta según qué enlaces existan (ambos, solo iPhone o solo Android). */
   protected readonly dlKeys = this.testflightUrl && this.androidUrl
     ? { title: 'beta.both_title', sub: 'beta.both_sub' }
-    : this.androidUrl ? { title: this.androidAsk ? 'android.ask.t' : 'beta.ad_title', sub: this.androidAsk ? 'beta.ad_sub_ask' : 'beta.ad_sub' } : { title: 'beta.tf_title', sub: 'beta.tf_sub' };
-  protected readonly betaOthers = this.beta.filter((c) => c.key !== 'testflight' && c.key !== 'appDistribution');
+    : this.androidUrl ? { title: this.androidAsk && !this.androidTester ? 'android.ask.t' : 'beta.ad_title', sub: this.androidTester && this.androidAsk ? 'beta.btn_and_test' : this.androidAsk ? 'beta.ad_sub_ask' : 'beta.ad_sub' } : { title: 'beta.tf_title', sub: 'beta.tf_sub' };
+  protected readonly betaOthers = this.beta.filter((c) => c.key !== 'testflight' && c.key !== 'appDistribution' && !(c.key === 'googlePlay' && c.href?.includes('/apps/testing/')));
   protected readonly mobileMenuOpen = signal(false);
   protected readonly legalAge = signal(18);
   // R(SEO): track the current route so the homepage <main> renders by ROUTE (always in the

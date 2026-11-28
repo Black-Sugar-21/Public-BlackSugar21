@@ -51,3 +51,9 @@
 }
 @media (prefers-reduced-motion: no-preference) { .and__bar { animation: and-pulse 1.4s ease-in-out infinite; } }
 @keyframes and-pulse { 50% { opacity: .5; } }
+
+/* Una sola acción principal; Google Play queda como enlace discreto. */
+.and__btn--big { width: min(100%, 420px); min-height: 56px; padding-block: 10px; font-size: 1.0625rem; }
+.and__play { text-align: center; font-size: .875rem; }
+.and__play a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-muted); text-decoration: underline; text-underline-offset: 3px; }
+.and__ver.and__muted { font-size: .875rem; font-weight: 400; }

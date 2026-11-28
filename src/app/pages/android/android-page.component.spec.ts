@@ -81,13 +81,12 @@ describe('AndroidPageComponent · vistas', () => {
     expect(el.querySelector('[data-view=neutral] a')).toBeNull();
   });
 
-  it('Google Play público gana sobre la descarga directa y no pide latest.json', async () => {
-    const spy = vi.fn(happy);
-    const { f, el, cmp } = make({ play: 'https://play.google.com/store/apps/details?id=x', fetch: spy });
+  it('el enlace de Google Play va arriba y la descarga directa queda de segunda opción', async () => {
+    const { f, el, cmp } = make({ play: 'https://play.google.com/store/apps/details?id=x' });
     await flush(f);
-    expect(cmp.view()).toBe('play');
-    expect(el.querySelector('[data-view=play] a')?.getAttribute('href')).toContain('play.google.com');
-    expect(spy).not.toHaveBeenCalled();
+    expect(cmp.view()).toBe('ready');
+    expect(el.querySelector('[data-test=android-tester]')?.getAttribute('href')).toContain('play.google.com');
+    expect(el.querySelector('a[download]')).not.toBeNull();
   });
 
   it('dentro de otra app pide abrir en Chrome y deja copiar el enlace', async () => {
@@ -225,7 +224,6 @@ describe('AndroidPageComponent · otros equipos', () => {
     await flush(f);
     expect(el.querySelector('a[download]')).toBeNull();
     expect(el.querySelector('[data-view=ios] a')?.getAttribute('href')).toBe('https://testflight.apple.com/join/abc');
-    expect(el.querySelector('[data-view=qr]')).toBeNull();
     expect(el.querySelector('.and__steps')).toBeNull();
   });
 
@@ -283,14 +281,14 @@ describe('AndroidPageComponent · textos, idiomas y SEO', () => {
 describe('AndroidPageComponent · interruptor «solicitud» / «descarga»', () => {
   afterEach(() => TestBed.resetTestingModule());
 
-  it('por defecto el sitio está en «solicitud»', () => {
-    expect(ANDROID_MODE).toBe('solicitud');
+  it('por defecto el sitio está en «descarga»', () => {
+    expect(ANDROID_MODE).toBe('descarga');
   });
 
   it('solicitud: solo «Pide acceso» por correo; no lee latest.json ni ofrece descarga, QR o pasos', async () => {
     for (const ua of [UA.android13, UA.android7, UA.facebook, UA.iphone, UA.mac, UA.bot]) {
       const calls: string[] = [];
-      const { f, el, cmp } = make({ ua, mode: 'defecto', tf: 'https://testflight.apple.com/join/x', fetch: async (url, init) => { calls.push(url); return happy(url, init); } });
+      const { f, el, cmp } = make({ ua, mode: 'solicitud', tf: 'https://testflight.apple.com/join/x', fetch: async (url, init) => { calls.push(url); return happy(url, init); } });
       await flush(f);
       expect(cmp.view()).toBe('request');
       expect(el.querySelector('h1')?.textContent?.trim()).toBe('Android: pide acceso');

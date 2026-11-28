@@ -1,5 +1,5 @@
 import { InjectionToken } from '@angular/core';
-import { betaCards } from '../../ui/lottie/beta-links';
+import { androidTesterLink, betaCards } from '../../ui/lottie/beta-links';
 import { VisitorInput } from './android-visitor.util';
 
 /** Lo que la página lee del navegador, inyectable para probar cada vista sin tocar `navigator`. */
@@ -30,6 +30,6 @@ export const ANDROID_STORES = new InjectionToken<AndroidStores>('ANDROID_STORES'
   providedIn: 'root',
   factory: () => {
     const cards = betaCards();
-    return { testflight: cards.find((c) => c.key === 'testflight')?.href ?? null, googlePlay: cards.find((c) => c.key === 'googlePlay')?.href ?? null };
+    return { testflight: cards.find((c) => c.key === 'testflight')?.href ?? null, googlePlay: androidTesterLink(cards) };
   },
 });

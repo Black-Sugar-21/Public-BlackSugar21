@@ -63,31 +63,28 @@ describe('App', () => {
     }
   });
 
-  it('Android por defecto («solicitud»): los tres botones dicen «Pide acceso», escriben por correo y no hay /android ni .apk', async () => {
+  it('Android por defecto («descarga»): los tres botones llevan a /android con «Descarga directa»', async () => {
     TestBed.inject(TranslationService).setLanguage('es');
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
-    const btns = Array.from(el.querySelectorAll<HTMLAnchorElement>('a[data-test="beta-android"]'));
+    const btns = Array.from(el.querySelectorAll<HTMLAnchorElement>('a[href="/android"]'));
     expect(btns.length).toBe(3);
     for (const b of btns) {
-      expect(b.getAttribute('href')).toBe(ANDROID_REQUEST_URL);
-      expect(b.querySelector('strong')?.textContent?.trim()).toBe('Android');
-      expect(b.querySelector('small')?.textContent?.trim()).toBe('Pide acceso');
+      expect(b.getAttribute('target')).toBeNull();
+      expect(b.querySelector('small')?.textContent?.trim()).toBe('Descarga directa');
     }
-    expect(el.querySelector('a[href="/android"], a[href*=".apk"]')).toBeNull();
-    expect(el.textContent).not.toContain('descarga directa');
+    expect(el.querySelector(`a[href="${ANDROID_REQUEST_URL}"]`)).toBeNull();
   });
 
-  it('Android con «descarga»: los tres botones vuelven a /android', async () => {
-    TestBed.overrideProvider(ANDROID_SITE_MODE, { useValue: 'descarga' });
+  it('Android con «solicitud»: los botones siguen en /android con «Versión de prueba»', async () => {
+    TestBed.overrideProvider(ANDROID_SITE_MODE, { useValue: 'solicitud' });
     TestBed.inject(TranslationService).setLanguage('es');
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelectorAll('a[href="/android"]').length).toBe(3);
-    expect(el.querySelector(`a[href="${ANDROID_REQUEST_URL}"]`)).toBeNull();
-    expect(el.querySelector('.tfcard a[href="/android"] small')?.textContent?.trim()).toBe('Descarga directa');
+    expect(el.querySelector('.tfcard a[href="/android"] small')?.textContent?.trim()).toBe('Versión de prueba');
   });
 
   it('subpáginas: no dibujan la portada ni su h1 (un solo h1 por página)', async () => {
