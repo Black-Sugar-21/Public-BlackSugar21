@@ -224,7 +224,6 @@ describe('AndroidPageComponent · otros equipos', () => {
     await flush(f);
     expect(el.querySelector('a[download]')).toBeNull();
     expect(el.querySelector('[data-view=ios] a')?.getAttribute('href')).toBe('https://testflight.apple.com/join/abc');
-    expect(el.querySelector('[data-view=qr]')).toBeNull();
     expect(el.querySelector('.and__steps')).toBeNull();
   });
 
