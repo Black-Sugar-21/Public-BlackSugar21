@@ -58,8 +58,8 @@
          field in the panel (ChatAI strategy). Prevents the zoom-on-tap that broke the keyboard view. */
       .cw-panel input, .cw-panel textarea { font-size:16px !important; }
     }
-    @media (max-width: 380px) {
-      .cw-fab .cw-fab-label { display:none; } /* tiny screens: icon-only FAB to avoid overflow */
+    @media (max-width: 430px) {
+      .cw-fab .cw-fab-label { display:none; } /* phones: icon-only FAB so it does not cover the download buttons */
       .cw-fab { padding:13px; }
     }
     .cw-head { display:flex; align-items:center; justify-content:space-between; padding:14px 16px; border-bottom:1px solid var(--cw-border);
