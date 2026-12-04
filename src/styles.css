@@ -158,3 +158,6 @@ a:hover {
 }
 /* The floating coach button must not cover the last lines of any page that shows it. */
 body:has(.cw-fab) { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+
+/* El aviso de analítica (módulo común, violeta por defecto) toma los colores de Black Sugar. */
+[data-analytics-banner] { --bg: #1b1030; --fg: #f6f1ff; --mut: #cfc4e6; --line: #4a3a6e; --ac: #d4af37; --ring: #d4af37; }

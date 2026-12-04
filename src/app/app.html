@@ -159,7 +159,7 @@
           <div class="carousel-track" [style.transform]="'translateX(-' + currentSlide() * 100 + '%)'">
             <div class="carousel-slide" [class.active]="currentSlide() === 0">
               <div class="img-shimmer"></div>
-              <img [src]="getCurrentLanguage() === 'es' ? 'coachIA-es.webp' : 'coachIA-en.webp'" alt="Coach IA" class="hero-screenshot-img" fetchpriority="high" />
+              <img [src]="getCurrentLanguage() === 'es' ? 'coachIA-es.webp' : 'coachIA-en.webp'" alt="Coach IA" class="hero-screenshot-img" width="720" height="1558" fetchpriority="high" />
             </div>
             <div class="carousel-slide" [class.active]="currentSlide() === 1">
               <div class="img-shimmer"></div>
@@ -203,30 +203,30 @@
     <!-- Trust / credibility band (ui-ux-pro-max: App Store landing needs social proof).
          Honest differentiators — NOT fake ratings — reinforcing the
          "AI Emotional Intelligence Coach" positioning. -->
-    <section class="trust-band" aria-label="{{ getCurrentLanguage() === 'es' ? 'Por qué confiar en nosotros' : 'Why trust us' }}">
+    <section class="trust-band" [attr.aria-label]="t('trust.why')">
       <div class="trust-band-inner animate-in delay-1">
         <div class="trust-stat">
           <span class="trust-stat-icon">✦</span>
           <span class="trust-stat-num">6</span>
-          <span class="trust-stat-label">{{ getCurrentLanguage() === 'es' ? 'agentes de psicología IA' : 'AI psychology agents' }}</span>
+          <span class="trust-stat-label">{{ t('trust.agents') }}</span>
         </div>
         <div class="trust-divider"></div>
         <div class="trust-stat">
           <span class="trust-stat-icon">📚</span>
           <span class="trust-stat-num">368+</span>
-          <span class="trust-stat-label">{{ getCurrentLanguage() === 'es' ? 'estudios respaldados' : 'research-backed insights' }}</span>
+          <span class="trust-stat-label">{{ t('trust.studies') }}</span>
         </div>
         <div class="trust-divider"></div>
         <div class="trust-stat">
           <span class="trust-stat-icon">🌍</span>
-          <span class="trust-stat-num">12</span>
-          <span class="trust-stat-label">{{ getCurrentLanguage() === 'es' ? 'idiomas' : 'languages' }}</span>
+          <span class="trust-stat-num">13</span>
+          <span class="trust-stat-label">{{ t('trust.languages') }}</span>
         </div>
         <div class="trust-divider"></div>
         <div class="trust-stat">
           <span class="trust-stat-icon">🔒</span>
-          <span class="trust-stat-num">{{ getCurrentLanguage() === 'es' ? 'Privado' : 'Private' }}</span>
-          <span class="trust-stat-label">{{ getCurrentLanguage() === 'es' ? 'y seguro por diseño' : '& safe by design' }}</span>
+          <span class="trust-stat-num">{{ t('trust.private') }}</span>
+          <span class="trust-stat-label">{{ t('trust.safe') }}</span>
         </div>
       </div>
     </section>
@@ -529,11 +529,6 @@
           <div class="whatsnew-icon">🎨</div>
           <h3>{{ t('whatsnew.polish.title') }}</h3>
           <p>{{ t('whatsnew.polish.desc') }}</p>
-        </div>
-        <div class="whatsnew-card glass-panel animate-in delay-4">
-          <div class="whatsnew-icon">👔</div>
-          <h3>{{ t('whatsnew.outfit.title') }}</h3>
-          <p>{{ t('whatsnew.outfit.desc') }}</p>
         </div>
         <div class="whatsnew-card glass-panel animate-in delay-4">
           <div class="whatsnew-icon">📊</div>

@@ -44,7 +44,8 @@
 }
 
 h1 {
-  font-size: 2.5rem;
+  /* tope en vw: con letra al 200 % el título no parte palabras */
+  font-size: min(2.5rem, 11vw);
   margin-bottom: 2rem;
   background: var(--gradient-gold);
   -webkit-background-clip: text;
@@ -223,7 +224,7 @@ h1 {
   }
 
   h1 {
-    font-size: 2rem;
+    font-size: min(2rem, 10vw);
     margin-bottom: 1.5rem;
   }
 
@@ -273,7 +274,7 @@ h1 {
   }
 
   h1 {
-    font-size: 1.75rem;
+    font-size: min(1.75rem, 9vw);
   }
 
   .intro-text {

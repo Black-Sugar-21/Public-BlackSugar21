@@ -13,13 +13,13 @@ Black Sugar 21 combines a dating platform with a real-time AI coach powered by G
 - **Multi-Universe Simulation**: Predicts how a conversation or date scenario could evolve across multiple outcomes, powered by 5 AI psychology agents debating in parallel.
 - **Venue Discovery**: Suggests real date spots near the user (restaurants, cafés, parks, cultural venues) using Google Places.
 - **Chemistry Score**: Real-time compatibility analysis updated every 5 messages, rated 0–100 with trend indicators (rising/falling/stable).
-- **Safety Shield**: AI moderation, content filtering, emergency check-in system for first dates, and SOS escalation.
+- **Safety Shield**: AI moderation and content filtering.
 - **Photo Coach**: Gemini Vision analysis of profile photos with scoring and ranked photo order suggestions.
 - **Dating Journey**: Progression system tracking milestones in a user's dating life.
 
 ## Who It's For
 
-Singles aged 20–40 in Latin America (Chile, Mexico, Argentina), Spain, and US Hispanics. Available in Spanish, English, Portuguese, French, German, Japanese, Chinese, Russian, Arabic, Indonesian, Korean, and Italian.
+Singles aged 20–40 in Latin America (Chile, Mexico, Argentina), Spain, and US Hispanics. Available in Spanish, English, Portuguese, French, German, Japanese, Chinese, Russian, Arabic, Hindi, Korean, Italian, and Turkish.
 
 ## Pricing
 
