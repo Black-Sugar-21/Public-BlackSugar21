@@ -2,6 +2,7 @@ import { Component, ChangeDetectionStrategy, Inject, OnDestroy, PLATFORM_ID, sig
 import { CommonModule, isPlatformBrowser, Location } from '@angular/common';
 import { Router } from '@angular/router';
 import { CoachWidgetComponent } from './coach-widget.component';
+import { SeoService } from './services/seo.service';
 
 /**
  * Dedicated FULLSCREEN coach view for mobile — the `/coach` route. Reuses the existing coach widget
@@ -31,7 +32,13 @@ export class CoachPageComponent implements OnDestroy {
    *  desktop (or a resize-to-desktop) back to '/' where the widget renders. */
   private guardDesktop = () => { if (this.isBrowser && window.innerWidth > 600) this.router.navigate(['/']); };
 
-  constructor(@Inject(PLATFORM_ID) platformId: object, private location: Location, private router: Router) {
+  constructor(@Inject(PLATFORM_ID) platformId: object, private location: Location, private router: Router, seo: SeoService) {
+    // Sin esto la página prerenderizada heredaba el canonical de la portada.
+    seo.update({
+      title: 'Coach IA · Black Sugar 21',
+      description: 'Habla con tu coach de inteligencia emocional para citas y recibe una idea concreta para tu próxima conversación.',
+      url: '/coach',
+    });
     this.isBrowser = isPlatformBrowser(platformId);
     if (this.isBrowser) {
       this.guardDesktop();

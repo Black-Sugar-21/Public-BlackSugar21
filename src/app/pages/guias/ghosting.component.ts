@@ -136,10 +136,10 @@ export class GhostingGuideComponent implements OnInit {
       description: 'Qué es el ghosting, por qué ocurre y 3 pasos concretos para manejarlo en apps de citas.',
       datePublished: '2026-07-17',
       dateModified: '2026-07-17',
-      url: 'https://www.blacksugar21.com/guia/ghosting-que-hacer',
+      url: 'https://www.blacksugar21.com/guia/ghosting-que-hacer/',
       author: { '@type': 'Organization', name: 'Black Sugar 21', url: 'https://www.blacksugar21.com' },
       publisher: { '@type': 'Organization', name: 'Black Sugar 21', logo: { '@type': 'ImageObject', url: 'https://www.blacksugar21.com/logo-21.png' } },
-      mainEntityOfPage: 'https://www.blacksugar21.com/guia/ghosting-que-hacer',
+      mainEntityOfPage: 'https://www.blacksugar21.com/guia/ghosting-que-hacer/',
     });
   }
 }

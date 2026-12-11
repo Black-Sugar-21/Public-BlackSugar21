@@ -26,7 +26,9 @@ export class SeoService {
 
     this.title.setTitle(fullTitle);
 
-    const url = config.url ? `${this.baseUrl}${config.url}` : this.baseUrl;
+    // Siempre con barra final: Hosting sirve cada página prerenderizada como carpeta y sin la barra responde 301,
+    // así que canonical, og:url y sitemap tienen que nombrar la dirección que contesta 200.
+    const url = `${this.baseUrl}${(config.url ?? '').replace(/\/*$/, '/')}`;
     const image = config.image || `${this.baseUrl}/og-image.png`;
 
     // Standard meta

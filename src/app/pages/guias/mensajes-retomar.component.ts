@@ -140,10 +140,10 @@ export class MensajesRetomarGuideComponent implements OnInit {
       description: '8 tipos de mensajes para retomar una conversación fría en apps de citas.',
       datePublished: '2026-07-17',
       dateModified: '2026-07-17',
-      url: 'https://www.blacksugar21.com/guia/mensajes-para-retomar-conversacion',
+      url: 'https://www.blacksugar21.com/guia/mensajes-para-retomar-conversacion/',
       author: { '@type': 'Organization', name: 'Black Sugar 21', url: 'https://www.blacksugar21.com' },
       publisher: { '@type': 'Organization', name: 'Black Sugar 21', logo: { '@type': 'ImageObject', url: 'https://www.blacksugar21.com/logo-21.png' } },
-      mainEntityOfPage: 'https://www.blacksugar21.com/guia/mensajes-para-retomar-conversacion',
+      mainEntityOfPage: 'https://www.blacksugar21.com/guia/mensajes-para-retomar-conversacion/',
     });
   }
 }

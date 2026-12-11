@@ -199,10 +199,10 @@ export class MejorAppIaGuideComponent implements OnInit {
       description: 'Comparativa de las mejores apps de citas con IA en 2026 para el mercado hispanohablante.',
       datePublished: '2026-07-17',
       dateModified: '2026-07-17',
-      url: 'https://www.blacksugar21.com/guia/mejor-app-citas-ia-2026',
+      url: 'https://www.blacksugar21.com/guia/mejor-app-citas-ia-2026/',
       author: { '@type': 'Organization', name: 'Black Sugar 21', url: 'https://www.blacksugar21.com' },
       publisher: { '@type': 'Organization', name: 'Black Sugar 21', logo: { '@type': 'ImageObject', url: 'https://www.blacksugar21.com/logo-21.png' } },
-      mainEntityOfPage: 'https://www.blacksugar21.com/guia/mejor-app-citas-ia-2026',
+      mainEntityOfPage: 'https://www.blacksugar21.com/guia/mejor-app-citas-ia-2026/',
       about: [
         { '@type': 'SoftwareApplication', name: 'Black Sugar 21', applicationCategory: 'LifestyleApplication' },
         { '@type': 'SoftwareApplication', name: 'Tinder' },
