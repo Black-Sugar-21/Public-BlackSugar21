@@ -1,3 +1,4 @@
+import { STORE_ANDROID_FALLBACK, STORE_IOS_FALLBACK } from './store-fallbacks';
 import type { WritableSignal } from '@angular/core';
 import { initializeApp, FirebaseApp } from 'firebase/app';
 import {
@@ -1310,14 +1311,14 @@ export class FirebaseCore {
       const android = getString(this.remoteConfig, 'store_url_android');
 
       return {
-        ios: ios || 'https://apps.apple.com/app/id6756385489',
-        android: android || 'https://play.google.com/store/apps/details?id=com.black.sugar21',
+        ios: ios || STORE_IOS_FALLBACK,
+        android: android || STORE_ANDROID_FALLBACK,
       };
     } catch (error) {
       console.error('Error fetching store links from Remote Config:', error);
       return {
-        ios: 'https://apps.apple.com/app/id6756385489',
-        android: 'https://play.google.com/store/apps/details?id=com.black.sugar21',
+        ios: STORE_IOS_FALLBACK,
+        android: STORE_ANDROID_FALLBACK,
       };
     }
   }

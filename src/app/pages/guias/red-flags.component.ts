@@ -134,10 +134,10 @@ export class RedFlagsGuideComponent implements OnInit {
       description: 'Las 12 señales de alerta más comunes en apps de citas: perfiles falsos, love bombing, catfishing y cómo reaccionar ante cada una.',
       datePublished: '2026-07-17',
       dateModified: '2026-07-17',
-      url: 'https://www.blacksugar21.com/guia/red-flags-apps-citas',
+      url: 'https://www.blacksugar21.com/guia/red-flags-apps-citas/',
       author: { '@type': 'Organization', name: 'Black Sugar 21', url: 'https://www.blacksugar21.com' },
       publisher: { '@type': 'Organization', name: 'Black Sugar 21', logo: { '@type': 'ImageObject', url: 'https://www.blacksugar21.com/logo-21.png' } },
-      mainEntityOfPage: 'https://www.blacksugar21.com/guia/red-flags-apps-citas',
+      mainEntityOfPage: 'https://www.blacksugar21.com/guia/red-flags-apps-citas/',
     });
   }
 }

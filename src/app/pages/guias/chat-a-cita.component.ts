@@ -128,7 +128,7 @@ export class ChatACitaGuideComponent implements OnInit {
       name: 'Cómo pasar del chat a la cita en apps de citas',
       description: 'Guía paso a paso para proponer quedar en apps de citas de forma natural y efectiva.',
       datePublished: '2026-07-17',
-      url: 'https://www.blacksugar21.com/guia/como-pasar-chat-a-cita',
+      url: 'https://www.blacksugar21.com/guia/como-pasar-chat-a-cita/',
       author: { '@type': 'Organization', name: 'Black Sugar 21' },
       step: [
         { '@type': 'HowToStep', name: 'Espera las señales correctas', text: 'Al menos 2-3 intercambios reales, humor y preguntas mutuas.' },
