@@ -19,7 +19,7 @@
 .coach-page-back {
   position: fixed;
   top: max(10px, env(safe-area-inset-top));
-  left: max(10px, env(safe-area-inset-left));
+  inset-inline-start: max(10px, env(safe-area-inset-left));
   z-index: 70;
   width: 38px; height: 38px;
   display: flex; align-items: center; justify-content: center;
@@ -33,7 +33,9 @@
 
 /* Make room in the embedded widget header for the back button (scoped to this page — the widget
    component file is untouched). */
-:host ::ng-deep .cw-panel.cw-embedded .cw-head { padding-left: 56px; }
+:host ::ng-deep .cw-panel.cw-embedded .cw-head { padding-inline-start: 56px; }
+/* En árabe la flecha de volver mira al otro lado. */
+:host-context([dir="rtl"]) .coach-page-back { transform: scaleX(-1); }
 
 /* Only the chat messages scroll — the page/host never does, and the chat scroll doesn't chain out. */
 :host, .coach-page { overscroll-behavior: none; }

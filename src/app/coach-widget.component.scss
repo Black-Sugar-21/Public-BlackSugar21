@@ -66,7 +66,9 @@
       background:linear-gradient(180deg,rgba(212,175,55,0.08),transparent); }
     .cw-id { display:flex; align-items:center; gap:10px; } .cw-id .cw-spark { color:var(--cw-gold); font-size:20px; filter:drop-shadow(0 0 8px rgba(212,175,55,.5)); }
     .cw-id b { display:block; font-size:15px; color:var(--cw-text); }
-    .cw-demo { font-size:10.5px; color:var(--cw-gold); border:1px solid rgba(212,175,55,.4); border-radius:999px; padding:1px 7px; display:inline-flex; align-items:center; gap:5px; margin-top:2px; white-space:nowrap; }
+    .cw-demo { font-size:10.5px; color:var(--cw-gold); border:1px solid rgba(212,175,55,.4); border-radius:999px; padding:1px 7px; display:inline-flex; align-items:center; gap:5px; margin-top:2px; max-width:100%; box-sizing:border-box; line-height:1.25; overflow-wrap:anywhere; }
+    /* Con poco ancho (320 px, letra grande, idiomas largos) la chapa baja a dos líneas en vez de desbordar y tapar los iconos de la derecha. */
+    @media (max-width: 400px) { .cw-demo { border-radius:12px; } }
     .cw-id { min-width:0; } .cw-id > div { min-width:0; } .cw-head-r { flex:none; }
     /* Live "online" indicator (ChatAI parity): pulsing green dot before the status label. */
     .cw-online-dot { width:6px; height:6px; border-radius:50%; background:#16DBA1; box-shadow:0 0 0 0 rgba(22,219,161,.6); animation:cwOnline 2s ease-in-out infinite; flex:none; }
