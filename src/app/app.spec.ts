@@ -6,6 +6,7 @@ import { App } from './app';
 import { FirebaseService } from './firebase.service';
 import { ANALYTICS_ID, AnalyticsService } from './analytics.service';
 import { closeBanner } from './analytics/consent-banner';
+import { gsap } from 'gsap';
 
 /** Sin red: la descarga del SDK nunca termina, así la prueba no inicializa Firebase de verdad. */
 class OfflineFirebase extends FirebaseService {
@@ -105,6 +106,102 @@ describe('App', () => {
     expect(app.showCoachWidget()).toBe(true);
     app.currentUrl.set('/android');
     expect(app.showCoachWidget()).toBe(false);
+  });
+
+  it('portada: el menú superior lleva a secciones existentes y los enlaces legales quedan en el pie', async () => {
+    TestBed.inject(TranslationService).setLanguage('es');
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    for (const sel of ['.toolbar-nav a', '.mobile-menu a']) {
+      const hrefs = Array.from(el.querySelectorAll<HTMLAnchorElement>(sel)).map((a) => a.getAttribute('href'));
+      expect(hrefs).toEqual(['#how-it-works', '#coach', '#whatsnew', '#beta', '#faq']);
+      for (const h of hrefs) expect(el.querySelector(h!), h!).not.toBeNull();
+    }
+    expect(el.querySelector('.toolbar-nav a[href="/terms"], .toolbar-nav a[href="/privacy"]')).toBeNull();
+    const foot = Array.from(el.querySelectorAll('.footer-links a')).map((a) => a.getAttribute('href'));
+    expect(foot).toEqual(expect.arrayContaining(['/terms', '/privacy', '/moderation-policy', '/features', '/safety-standards']));
+  });
+
+  it('portada: sin logo grande en el hero (queda en la barra y el pie) y un solo h1', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('.hero-section img[src="logo-21.png"]')).toBeNull();
+    expect(el.querySelectorAll('img[src="logo-21.png"]').length).toBe(2);
+    expect(el.querySelectorAll('h1').length).toBe(1);
+  });
+
+  it('el botón del menú móvil es un botón real, anuncia su estado y se cierra con Escape', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    const btn = el.querySelector('button.mobile-menu-btn') as HTMLButtonElement;
+    const menu = el.querySelector('#mobile-menu') as HTMLElement;
+    expect(btn.getAttribute('aria-expanded')).toBe('false');
+    expect(menu.hasAttribute('inert')).toBe(true);
+    btn.click(); fixture.detectChanges();
+    expect(btn.getAttribute('aria-expanded')).toBe('true');
+    expect(menu.hasAttribute('inert')).toBe(false);
+    el.querySelector('header')!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    fixture.detectChanges();
+    expect(btn.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('«Lo más reciente»: 3 destacadas + 12 en la lista compacta (sin perder ninguna), sin emojis y con la chapa traducida', async () => {
+    const tr = TestBed.inject(TranslationService);
+    tr.setLanguage('es');
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelectorAll('.whatsnew-card').length).toBe(3);
+    expect(el.querySelectorAll('.whatsnew-item').length).toBe(12);
+    expect(el.querySelector('details.whatsnew-more')).not.toBeNull();
+    const section = el.querySelector('#whatsnew')!;
+    expect(section.textContent).not.toMatch(/\p{Extended_Pictographic}/u);
+    expect(section.querySelectorAll('ui-icon svg').length).toBe(15 + 1); // 15 novedades + la flecha del botón
+    expect(section.querySelector('.whatsnew-new-badge')?.textContent?.trim()).toBe('Nuevo');
+    tr.setLanguage('pt'); fixture.detectChanges();
+    expect(section.querySelector('.whatsnew-new-badge')?.textContent?.trim()).toBe('Novo');
+  });
+
+  it('las insignias del hero y los iconos de la portada ya no son emojis', async () => {
+    TestBed.inject(TranslationService).setLanguage('es');
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('.hero-trust')!.textContent).not.toMatch(/\p{Extended_Pictographic}/u);
+    for (const sel of ['.trust-band', '.philosophy-grid', '.coach-features-list', '.features-grid']) {
+      expect(el.querySelector(sel)!.textContent, sel).not.toMatch(/\p{Extended_Pictographic}/u);
+    }
+  });
+
+  it('animaciones: cada entrada apunta a elementos que existen y dura como máximo 320 ms; con «reducir movimiento» no corre ninguna', async () => {
+    (window as any).IntersectionObserver ??= class { observe() {} unobserve() {} disconnect() {} };
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    document.body.appendChild(el);
+    const app = fixture.componentInstance as any;
+    const from = vi.spyOn(gsap, 'from').mockReturnValue({} as any);
+    const ctx = vi.spyOn(gsap, 'context').mockImplementation(((fn: () => void) => { fn(); return { revert() {} }; }) as any);
+    const carousel = vi.spyOn(app, 'setupCarouselObserver').mockImplementation(() => {});
+    app.initGsapAnimations();
+    expect(from.mock.calls.length).toBeGreaterThan(10);
+    for (const [targets, vars] of from.mock.calls as any[]) {
+      expect(document.querySelectorAll(targets as string).length, String(targets)).toBeGreaterThan(0);
+      expect((vars as any).duration, String(targets)).toBeLessThanOrEqual(0.32);
+    }
+    expect(carousel).toHaveBeenCalled();
+    app.initGsapAnimations(); // segunda llamada: no repite
+    expect(ctx).toHaveBeenCalledTimes(1);
+
+    const app2 = TestBed.createComponent(App).componentInstance as any;
+    from.mockClear();
+    const mm = vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true } as any);
+    app2.initGsapAnimations();
+    expect(from).not.toHaveBeenCalled();
+    mm.mockRestore(); from.mockRestore(); ctx.mockRestore(); el.remove();
   });
 
   it('detecta la edad legal solo cuando Firebase está en reposo (diferido)', async () => {

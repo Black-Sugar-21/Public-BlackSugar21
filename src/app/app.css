@@ -529,25 +529,8 @@ a:hover {
     .hero-content { flex-direction: row; align-items: center; gap: 56px; text-align: left; }
     .hero-text { align-items: flex-start; flex: 1 1 0; min-width: 0; }
     .hero-section h1, .hero-text .tagline, .hero-text .sub-tagline { text-align: left; }
-    .hero-text .logo-container { margin-bottom: 8px; }
-    .hero-text .logo-container img { width: 132px; height: 132px; }
     .hero-text .hero-trust { justify-content: flex-start; }
-    .hero-text .download-buttons.secondary, .hero-text .coach-cta-buttons.secondary { align-items: flex-start; }
-    .hero-carousel { flex: 0 0 clamp(300px, 36%, 410px); margin-top: 0; }
-}
-
-.logo-container {
-    margin-bottom: var(--spacing-md);
-    filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.4));
-    animation: float 6s ease-in-out infinite;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.logo-container img {
-    display: block;
-    margin: 0 auto;
+        .hero-carousel { flex: 0 0 clamp(300px, 36%, 410px); margin-top: 0; }
 }
 
 .hero-section h1 {
@@ -794,197 +777,6 @@ a:hover {
 .feature-card--coach {
     border: 1px solid rgba(212, 175, 55, 0.25);
     box-shadow: 0 0 20px rgba(184, 134, 11, 0.08);
-}
-
-/* What's New Section (2026-04-17) */
-.whatsnew-section {
-    padding: 40px var(--spacing-md) 100px;
-    background: transparent;
-    position: relative;
-}
-
-.whatsnew-header {
-    max-width: 820px;
-    margin: 0 auto 56px;
-    text-align: center;
-}
-
-.whatsnew-badge {
-    display: inline-block;
-    font-family: 'Outfit', sans-serif;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    padding: 6px 16px;
-    border-radius: 999px;
-    background: linear-gradient(135deg, rgba(131, 27, 252, 0.18), rgba(212, 175, 55, 0.18));
-    border: 1px solid rgba(212, 175, 55, 0.35);
-    color: var(--gold);
-    margin-bottom: 18px;
-}
-
-.whatsnew-title {
-    font-family: 'Outfit', sans-serif;
-    font-size: 2.1rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    background: var(--gradient-gold);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin: 0 0 12px;
-    line-height: 1.2;
-}
-
-.whatsnew-subtitle {
-    font-family: 'Outfit', sans-serif;
-    font-size: 1.05rem;
-    color: var(--text-secondary);
-    line-height: 1.6;
-    font-weight: 300;
-    margin: 0;
-}
-
-.whatsnew-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--spacing-lg);
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.whatsnew-card {
-    padding: 32px 28px;
-    border-radius: 20px;
-    text-align: left;
-    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.35s ease;
-    position: relative;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    will-change: transform;
-}
-
-.whatsnew-card:hover {
-    transform: translateY(-8px) scale(1.02);
-    box-shadow: 0 22px 55px rgba(131, 27, 252, 0.28), 0 0 0 1px rgba(212, 175, 55, 0.18);
-    border-color: rgba(212, 175, 55, 0.5);
-}
-
-.whatsnew-card:hover .whatsnew-icon {
-    transform: scale(1.1) rotate(-3deg);
-    filter: drop-shadow(0 6px 14px rgba(212, 175, 55, 0.45));
-}
-
-.whatsnew-icon {
-    font-size: 2.2rem;
-    margin-bottom: 16px;
-    display: inline-block;
-    filter: drop-shadow(0 4px 10px rgba(212, 175, 55, 0.25));
-    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), filter 0.35s ease;
-}
-
-.whatsnew-card h3 {
-    font-family: 'Outfit', sans-serif;
-    font-size: 1.2rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    background: var(--gradient-gold);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin: 0 0 10px;
-}
-
-.whatsnew-card p {
-    font-family: 'Outfit', sans-serif;
-    font-size: 0.95rem;
-    color: var(--text-secondary);
-    line-height: 1.6;
-    font-weight: 300;
-    margin: 0;
-}
-
-/* "Nuevo/New" highlighted cards */
-.whatsnew-card--new {
-    border-color: rgba(131, 27, 252, 0.35);
-    background: linear-gradient(135deg, rgba(131, 27, 252, 0.08) 0%, rgba(212, 175, 55, 0.04) 100%);
-    position: relative;
-    overflow: hidden;
-}
-.whatsnew-card--new::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 20px;
-    background: linear-gradient(135deg, rgba(131, 27, 252, 0.06), transparent);
-    pointer-events: none;
-}
-.whatsnew-card--new:hover {
-    border-color: rgba(131, 27, 252, 0.6);
-    box-shadow: 0 22px 55px rgba(131, 27, 252, 0.32), 0 0 0 1px rgba(131, 27, 252, 0.25);
-}
-.whatsnew-new-badge {
-    display: inline-block;
-    font-family: 'Outfit', sans-serif;
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #fff;
-    background: linear-gradient(90deg, #831bfc, #a855f7);
-    border-radius: 999px;
-    padding: 2px 10px;
-    margin-bottom: 12px;
-    box-shadow: 0 2px 8px rgba(131, 27, 252, 0.4);
-}
-
-@media (max-width: 960px) {
-    .whatsnew-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 768px) {
-    .whatsnew-section {
-        padding: 20px 20px 80px;
-    }
-    .whatsnew-title {
-        font-size: 1.6rem;
-    }
-    .whatsnew-grid {
-        grid-template-columns: 1fr;
-        gap: var(--spacing-md);
-    }
-    .whatsnew-card {
-        padding: 28px 22px;
-    }
-}
-
-@media (max-width: 480px) {
-    .whatsnew-section {
-        padding: 10px 15px 60px;
-    }
-    .whatsnew-header {
-        margin-bottom: 36px;
-    }
-    .whatsnew-badge {
-        font-size: 0.7rem;
-    }
-    .whatsnew-title {
-        font-size: 1.35rem;
-    }
-    .whatsnew-subtitle {
-        font-size: 0.9rem;
-    }
-    .whatsnew-card h3 {
-        font-size: 1.05rem;
-    }
-    .whatsnew-card p {
-        font-size: 0.88rem;
-    }
-    .whatsnew-icon {
-        font-size: 1.8rem;
-    }
 }
 
 /* Why we're different — anti-swipe manifesto (2026-05-31) */
@@ -1495,11 +1287,6 @@ a:hover {
         margin-bottom: 20px;
     }
 
-    .logo-container img {
-        width: 120px;
-        height: 120px;
-        margin-bottom: 20px;
-    }
 
     .desktop-nav {
         display: none;
@@ -1666,10 +1453,6 @@ a:hover {
         letter-spacing: 0.02em;
     }
 
-    .logo-container img {
-        width: 100px;
-        height: 100px;
-    }
 
     .tagline {
         font-size: 0.9rem;
@@ -2911,3 +2694,246 @@ button:focus-visible,
   .coach-chat-bubble { padding: 0.75rem min(1rem, 3vw); font-size: min(0.82rem, 4.4vw); }
   .coach-chip { padding: 0.3rem min(0.7rem, 2vw); font-size: min(0.75rem, 3.8vw); }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════════════════════════════════
+   PORTADA ELEGANTE (2026-12): sobria, una sola jerarquía tipográfica (títulos Playfair Display en oro,
+   texto Outfit; DESIGN.md), iconos de línea en vez de emojis y movimiento discreto (≤ 320 ms, transform y
+   opacity) anulado con «reducir movimiento». Va al final para ganar a las reglas históricas de arriba.
+   ═══════════════════════════════════════════════════════════════════════════════════════════════════════ */
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 8px;
+}
+.main-content { --section-y: 4rem; }
+
+/* Barra superior: secciones de la portada (los enlaces legales viven en el pie). */
+.bumble-toolbar {
+    background: color-mix(in srgb, var(--bg-dark) 84%, transparent);
+    border-bottom: 1px solid var(--border-subtle);
+    box-shadow: none;
+}
+.toolbar-nav {
+    gap: 2px; padding: 4px; max-width: 720px;
+    background: var(--fill-faint); border: 1px solid var(--border-subtle); box-shadow: none;
+}
+.nav-item {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
+    font-size: 0.875rem; font-weight: 500; color: var(--text-secondary);
+    transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+}
+.nav-item:hover { background: var(--fill-subtle); color: var(--text-primary); transform: none; }
+.mobile-menu-btn { padding: 0; font: inherit; appearance: none; -webkit-appearance: none; }
+.mobile-menu { background: var(--bg-sidebar); border-left: 1px solid var(--border-subtle); }
+.mobile-nav-item { min-height: 48px; font-size: 1rem; }
+.mobile-nav-item:hover { background: var(--fill-subtle); }
+@media (max-width: 960px) {
+    .toolbar-nav { display: none; }
+    .mobile-menu-btn { display: flex; }
+    .mobile-menu, .mobile-menu-overlay { display: block; }
+}
+@media (min-width: 961px) { .mobile-menu, .mobile-menu-overlay { display: none !important; } }
+
+/* Portada: titular legible (Playfair, oro sólido #D4AF37 sobre #0A0A14 ≈ 9:1) y primera pantalla completa. */
+.hero-section {
+    min-height: 0; justify-content: flex-start;
+    padding: calc(60px + 1.75rem) 1.25rem 2.5rem;
+}
+.hero-section h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2rem, 7vw, 3rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.01em;
+    text-transform: none; text-wrap: balance;
+    color: var(--gold); background: none; -webkit-text-fill-color: currentColor; text-shadow: none;
+    margin-bottom: 0.75rem; padding: 0;
+}
+.hero-text .tagline { font-size: 1.25rem; font-weight: 500; letter-spacing: 0; margin-bottom: 0.5rem; padding: 0; }
+.hero-text .sub-tagline { font-size: 1rem; font-weight: 400; opacity: 1; color: var(--text-secondary); max-width: 52ch; margin-bottom: 1.5rem; padding: 0; }
+.hero-eyebrow {
+    background: color-mix(in srgb, var(--gold) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--gold) 32%, transparent);
+    margin-bottom: 1rem;
+}
+.hero-cta-coach {
+    margin: 0; min-height: 52px; padding: 0 28px; gap: 10px; animation: none;
+    border-radius: 12px; font-size: 1.0625rem; font-weight: 600; color: var(--on-gold);
+    background: var(--gold); box-shadow: 0 8px 24px color-mix(in srgb, var(--gold) 26%, transparent);
+    transition: transform 200ms var(--ease-out), opacity 200ms var(--ease-out);
+}
+.hero-cta-coach:hover { transform: translateY(-2px); box-shadow: 0 8px 24px color-mix(in srgb, var(--gold) 26%, transparent); filter: none; background: var(--gold); }
+.hero-cta-coach:active { transform: scale(var(--press-scale)); }
+.hero-cta-spark { display: inline-flex; font-size: 1.25rem; }
+.hero-trust { margin-top: 1.25rem; gap: 8px; }
+.hero-trust-chip { background: var(--fill-faint); border: 1px solid var(--border-subtle); min-height: 32px; display: inline-flex; align-items: center; padding: 0 13px; }
+.download-buttons.secondary, .coach-cta-buttons.secondary { margin-top: 1.5rem; gap: 0.625rem; }
+.also-on-label { font-size: 0.75rem; letter-spacing: 0.12em; opacity: 1; color: var(--text-muted); }
+.store-badges-row { gap: 0.75rem; }
+.hero-text .download-buttons.secondary, .hero-text .coach-cta-buttons.secondary { align-items: flex-start; }
+.hero-carousel { margin-top: 2rem; width: min(280px, 78vw); }
+@media (min-width: 980px) {
+    .hero-section { padding: calc(70px + 2rem) 2rem 3rem; min-height: min(100dvh, 880px); justify-content: center; }
+    .hero-content { gap: 4rem; }
+    .hero-section h1 { text-align: left; }
+    .hero-text .tagline, .hero-text .sub-tagline { text-align: left; }
+    .hero-carousel { margin-top: 0; width: auto; flex: 0 0 clamp(260px, calc((100dvh - 150px) * 0.462), 380px); }
+}
+@media (max-width: 768px) {
+    .hero-section { padding: calc(60px + 1.5rem) 1.25rem 2rem; }
+    .hero-section h1 { font-size: clamp(1.75rem, 8vw, 2.25rem); padding: 0; letter-spacing: -0.01em; }
+    .hero-text .tagline { font-size: 1.0625rem; padding: 0; }
+    .hero-text .sub-tagline { font-size: 0.9375rem; padding: 0; margin-bottom: 1.25rem; }
+    .hero-cta-coach { width: 100%; max-width: 360px; justify-content: center; }
+}
+
+/* Títulos de sección: Playfair Display, oro sólido, tamaños de DESIGN.md (headline-md / title-md). */
+.how-title, .faq-title, .beta-title, .coach-title, .philosophy-title, .whatsnew-title {
+    font-family: 'Playfair Display', Georgia, serif; font-size: 1.75rem; font-weight: 700; line-height: 1.25; letter-spacing: 0;
+    color: var(--gold); background: none; -webkit-text-fill-color: currentColor; text-wrap: balance;
+}
+.how-step-title, .coach-feature-item h3 {
+    font-family: 'Playfair Display', Georgia, serif; font-size: 1.0625rem; font-weight: 600; color: var(--gold);
+}
+.how-step-num { font-family: 'Playfair Display', Georgia, serif; }
+.how-step-desc, .coach-feature-item p { color: var(--text-muted); }
+.philosophy-badge, .whatsnew-badge, .coach-label {
+    font-size: 0.75rem; letter-spacing: 0.16em; background: var(--fill-faint); border: 1px solid var(--border-mid); color: var(--text-secondary);
+}
+.philosophy-subtitle, .whatsnew-subtitle, .coach-subtitle { font-weight: 400; color: var(--text-secondary); }
+
+/* Franja de confianza */
+.trust-band { padding: 1rem 1.25rem; }
+.trust-band-inner { background: var(--bg-card); border: 1px solid var(--border-subtle); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 1.25rem 1.75rem; }
+.trust-stat-icon { font-size: 1.25rem; color: var(--gold); opacity: 1; display: inline-flex; margin-bottom: 4px; }
+.trust-stat-num { background: none; -webkit-text-fill-color: currentColor; color: var(--gold); }
+@media (max-width: 560px) {
+    .trust-band-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 1rem; }
+    .trust-stat { min-width: 0; }
+    .trust-stat-label { max-width: none; }
+}
+
+/* Tarjetas de filosofía y funciones: superficie sólida, icono de línea en una pastilla, sin escalado al pasar. */
+.philosophy-card, .feature-card, .whatsnew-card {
+    background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; box-shadow: none;
+    backdrop-filter: none; -webkit-backdrop-filter: none; will-change: auto;
+    transition: transform 200ms var(--ease-out), border-color 200ms var(--ease-out);
+}
+.philosophy-card--accent, .feature-card--coach { border-color: color-mix(in srgb, var(--gold) 38%, transparent); box-shadow: none; }
+@media (hover: hover) {
+    .philosophy-card:hover, .feature-card:hover, .whatsnew-card:hover {
+        transform: translateY(-3px); box-shadow: none; border-color: color-mix(in srgb, var(--gold) 45%, transparent);
+    }
+}
+.philosophy-icon, .feature-icon, .whatsnew-icon {
+    display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin-bottom: 1rem;
+    border-radius: 12px; font-size: 1.5rem; color: var(--gold); filter: none;
+    background: color-mix(in srgb, var(--gold) 12%, transparent);
+}
+.philosophy-card:hover .philosophy-icon, .whatsnew-card:hover .whatsnew-icon { transform: none; filter: none; }
+.coach-feature-icon { font-size: 1.25rem; color: var(--purple-light); }
+.coach-feature-item:hover { transform: none; }
+.philosophy-card h3, .feature-card h3, .whatsnew-card h3 {
+    font-family: 'Playfair Display', Georgia, serif; font-size: 1.25rem; font-weight: 600; line-height: 1.3; letter-spacing: 0;
+    color: var(--gold); background: none; -webkit-text-fill-color: currentColor; margin: 0 0 0.5rem;
+}
+.philosophy-card p, .feature-card p, .whatsnew-card p { font-size: 0.9375rem; font-weight: 400; color: var(--text-secondary); line-height: 1.6; }
+.feature-card { text-align: left; padding: 1.5rem; }
+.philosophy-card, .whatsnew-card { padding: 1.5rem; }
+.philosophy-grid, .features-grid { gap: 1.25rem; }
+
+/* «Lo más reciente»: tres destacadas y lista compacta desplegable. */
+.whatsnew-section { padding: 2rem 1.25rem 4rem; }
+.whatsnew-header { max-width: 760px; margin: 0 auto 2rem; }
+.whatsnew-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; max-width: 1100px; margin: 0 auto; }
+.whatsnew-card { position: relative; text-align: left; }
+.whatsnew-new-badge {
+    position: absolute; top: 1.25rem; right: 1.25rem; margin: 0; display: inline-flex; align-items: center;
+    height: 22px; padding: 0 10px; border-radius: 999px; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--text-primary); background: var(--purple); border: 1px solid color-mix(in srgb, var(--purple-vivid) 55%, transparent); box-shadow: none;
+}
+.whatsnew-new-badge--inline { position: static; margin-left: 0.5rem; vertical-align: middle; height: 20px; font-size: 0.625rem; }
+.whatsnew-more { max-width: 1100px; margin: 1.5rem auto 0; }
+.whatsnew-more-toggle {
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: fit-content; min-height: 48px; margin: 0 auto; padding: 0 1.25rem;
+    list-style: none; cursor: pointer; font-weight: 600; color: var(--gold); border: 1px solid var(--border-mid); border-radius: 12px;
+    transition: background-color 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+.whatsnew-more-toggle::-webkit-details-marker { display: none; }
+.whatsnew-more-toggle:hover { background: var(--fill-subtle); }
+.whatsnew-more-toggle:active { transform: scale(var(--press-scale)); }
+.whatsnew-more-open { display: none; }
+.whatsnew-more[open] .whatsnew-more-closed { display: none; }
+.whatsnew-more[open] .whatsnew-more-open { display: inline; }
+.whatsnew-more-chevron { font-size: 1.125rem; transition: transform 200ms var(--ease-out); }
+.whatsnew-more[open] .whatsnew-more-chevron { transform: rotate(180deg); }
+.whatsnew-list { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem 1rem; margin: 1.5rem 0 0; padding: 0; }
+.whatsnew-more[open] .whatsnew-list { animation: whatsnewIn 260ms var(--ease-out) both; }
+@keyframes whatsnewIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.whatsnew-item { display: flex; gap: 0.875rem; padding: 1rem; border-radius: 14px; background: var(--fill-faint); border: 1px solid var(--border-faint); }
+.whatsnew-item-icon { font-size: 1.25rem; color: var(--gold); margin-top: 2px; }
+.whatsnew-item h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 1rem; font-weight: 600; line-height: 1.3; color: var(--gold); margin: 0 0 0.25rem; }
+.whatsnew-item p { font-size: 0.875rem; line-height: 1.55; color: var(--text-muted); margin: 0; }
+
+/* Cabeceras de sección centradas, como el resto de la portada. */
+.whatsnew-header { text-align: center; }
+.beta-title, .beta-sub { text-align: center; margin-left: auto; margin-right: auto; }
+.beta-title { margin-bottom: 0.625rem; }
+.beta-sub { margin-bottom: 1.75rem; }
+.tfcard { margin-left: auto; margin-right: auto; }
+.beta-grid { justify-content: center; }
+
+/* Tipografía única: el teléfono de muestra también usa Outfit. */
+.chat-phone { font-family: 'Outfit', sans-serif; }
+
+/* Secciones más compactas */
+.philosophy-section { padding: 3rem 1.25rem 1.5rem; }
+.philosophy-header { margin-bottom: 2rem; }
+.features-section { padding: 2rem 1.25rem 3rem; }
+.coach-section { padding: 4rem 1.25rem; }
+.coach-features-list { gap: 1rem; margin-bottom: 1.75rem; }
+.coach-subtitle { margin-bottom: 1.75rem; }
+.how-section { padding: 3rem 1.25rem 2.5rem; }
+.how-title { margin-bottom: 2rem; }
+.how-step-desc { color: var(--text-muted); }
+.beta-section { padding: 3rem 1.25rem; }
+.faq-section { padding: 3rem 1.25rem 4rem; }
+.faq-title { margin-bottom: 1.5rem; }
+.elegant-footer { margin-top: 0; padding: 3rem 1.25rem 2rem; background: var(--bg-dark); }
+.footer-links { gap: 0.25rem 1.5rem; }
+.footer-links a { min-height: 44px; display: inline-flex; align-items: center; letter-spacing: 0.08em; font-size: 0.8125rem; }
+
+@media (max-width: 960px) {
+    .whatsnew-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .whatsnew-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .philosophy-grid, .features-grid { grid-template-columns: 1fr; gap: 0.75rem; }
+}
+@media (max-width: 768px) {
+    .philosophy-section, .features-section, .whatsnew-section, .how-section, .beta-section, .faq-section { padding-top: 2rem; padding-bottom: 2rem; }
+    .coach-section { padding: 2.5rem 1.25rem; }
+    .coach-section-inner { gap: 1.5rem; }
+    .coach-section-visual { order: 0; }
+    .coach-phone-mockup--secondary { display: none; }
+    .philosophy-card, .feature-card, .whatsnew-card {
+        display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 1rem; padding: 1rem 1.125rem; align-items: start;
+    }
+    .philosophy-icon, .feature-icon, .whatsnew-icon { grid-row: 1 / span 2; width: 44px; height: 44px; margin: 0; font-size: 1.375rem; }
+    .philosophy-card h3, .feature-card h3, .whatsnew-card h3 { font-size: 1.125rem; margin-bottom: 0.25rem; padding-right: 4.5rem; }
+    .whatsnew-new-badge { top: 1rem; right: 1rem; }
+    .whatsnew-list { grid-template-columns: 1fr; }
+    .how-title, .faq-title, .beta-title, .coach-title, .philosophy-title, .whatsnew-title { font-size: 1.5rem; }
+    .footer-content { gap: 1rem; }
+    .footer-links { justify-content: center; }
+}
+
+/* Zona táctil de los puntos del carrusel de 44 px de alto (el punto se ve igual de pequeño). */
+.carousel-dot { position: relative; }
+.carousel-dot::after { content: ''; position: absolute; inset: -18px -5px; }
+.chat-btn-copy, .chat-btn-use { font-family: inherit; display: inline-flex; align-items: center; }
+.footer-links a { min-width: 44px; justify-content: center; }
+
+/* Movimiento: todo lo decorativo se anula con la preferencia del sistema (el contenido ya está visible). */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .whatsnew-more[open] .whatsnew-list { animation: none; }
+    .whatsnew-more-chevron, .hero-cta-coach, .whatsnew-card, .philosophy-card, .feature-card { transition: none; }
+    .hero-cta-coach:hover, .philosophy-card:hover, .feature-card:hover, .whatsnew-card:hover { transform: none; }
+}
+.whatsnew-item-icon { align-self: flex-start; }
+.mobile-lang-grid { padding-left: 16px; padding-right: 16px; }
