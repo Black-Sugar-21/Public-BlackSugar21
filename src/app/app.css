@@ -2794,6 +2794,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
 .how-step-num { font-family: 'Playfair Display', Georgia, serif; }
 .how-step-desc, .coach-feature-item p { color: var(--text-muted); }
 .philosophy-badge, .whatsnew-badge, .coach-label {
+    display: inline-block; padding: 6px 16px; margin-bottom: 1.1rem; border-radius: 999px; font-family: 'Outfit', sans-serif; font-weight: 700; text-transform: uppercase; line-height: 1.5;
     font-size: 0.75rem; letter-spacing: 0.16em; background: var(--fill-faint); border: 1px solid var(--border-mid); color: var(--text-secondary);
 }
 .philosophy-subtitle, .whatsnew-subtitle, .coach-subtitle { font-weight: 400; color: var(--text-secondary); }
@@ -2844,7 +2845,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
 .whatsnew-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; max-width: 1100px; margin: 0 auto; }
 .whatsnew-card { position: relative; text-align: left; }
 .whatsnew-new-badge {
-    position: absolute; top: 1.25rem; right: 1.25rem; margin: 0; display: inline-flex; align-items: center;
+    position: absolute; top: 1.25rem; inset-inline-end: 1.25rem; margin: 0; display: inline-flex; align-items: center;
     height: 22px; padding: 0 10px; border-radius: 999px; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
     color: var(--text-primary); background: var(--purple); border: 1px solid color-mix(in srgb, var(--purple-vivid) 55%, transparent); box-shadow: none;
 }
@@ -2914,8 +2915,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
         display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 1rem; padding: 1rem 1.125rem; align-items: start;
     }
     .philosophy-icon, .feature-icon, .whatsnew-icon { grid-row: 1 / span 2; width: 44px; height: 44px; margin: 0; font-size: 1.375rem; }
-    .philosophy-card h3, .feature-card h3, .whatsnew-card h3 { font-size: 1.125rem; margin-bottom: 0.25rem; padding-right: 4.5rem; }
-    .whatsnew-new-badge { top: 1rem; right: 1rem; }
+    .philosophy-card h3, .feature-card h3, .whatsnew-card h3 { font-size: 1.125rem; margin-bottom: 0.25rem; padding-inline-end: 4.5rem; }
+    .whatsnew-new-badge { top: 1rem; inset-inline-end: 1rem; }
     .whatsnew-list { grid-template-columns: 1fr; }
     .how-title, .faq-title, .beta-title, .coach-title, .philosophy-title, .whatsnew-title { font-size: 1.5rem; }
     .footer-content { gap: 1rem; }
@@ -2935,5 +2936,33 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
     .whatsnew-more-chevron, .hero-cta-coach, .whatsnew-card, .philosophy-card, .feature-card { transition: none; }
     .hero-cta-coach:hover, .philosophy-card:hover, .feature-card:hover, .whatsnew-card:hover { transform: none; }
 }
+/* Alineación de «Pruébala» y las descargas: centradas en móvil; al borde del texto en el hero y en la sección del Coach (escritorio). */
+.also-on-label { align-self: center; text-align: center; }
+.store-badges-row { justify-content: center; }
+@media (min-width: 980px) {
+    .hero-text .download-buttons.secondary { align-items: flex-start; }
+    .hero-text .also-on-label { align-self: flex-start; text-align: start; }
+    .hero-text .store-badges-row { justify-content: flex-start; }
+}
+@media (min-width: 769px) {
+    .coach-section-text .coach-cta-buttons.secondary { align-items: flex-start; }
+    .coach-section-text .also-on-label { align-self: flex-start; text-align: start; }
+    .coach-section-text .store-badges-row { justify-content: flex-start; }
+}
+/* Un solo botón relleno por pantalla: el CTA del Coach; las descargas van con contorno. */
+.download-buttons.secondary .beta-pill--on, .coach-cta-buttons.secondary .beta-pill--on {
+    background: transparent; color: var(--gold); border: 1px solid var(--gold);
+}
+.download-buttons.secondary .beta-pill--on:hover, .coach-cta-buttons.secondary .beta-pill--on:hover {
+    background: color-mix(in srgb, var(--gold) 14%, transparent); color: var(--gold);
+}
+/* Tarjetas de otros canales («App Store · Próximamente»): mismo ancho y eje que la tarjeta de descarga. */
+.beta-grid { width: min(640px, 100%); margin: 0 auto; grid-template-columns: 1fr; gap: 0.75rem; }
+.beta-card { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; padding: 0.875rem 1.125rem; }
+.beta-card h3 { font-size: 1.0625rem; }
+.beta-card p { flex: 1 1 14rem; }
+.beta-card .beta-soon, .beta-card .beta-pill { margin-top: 0; }
 .whatsnew-item-icon { align-self: flex-start; }
 .mobile-lang-grid { padding-left: 16px; padding-right: 16px; }
+.whatsnew-card, .philosophy-card, .feature-card { text-align: start; }
+.chat-input-field { color: #A3A3B5; } /* placeholder de la maqueta: contraste AA sobre #1e1e2e */

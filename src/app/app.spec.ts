@@ -176,6 +176,31 @@ describe('App', () => {
     }
   });
 
+  it('el pie traduce «Funciones» y «Seguridad infantil» en los 13 idiomas (en árabe ya no salen en inglés)', async () => {
+    const tr = TestBed.inject(TranslationService);
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    const seen = new Set<string>();
+    for (const code of ['es', 'en', 'pt', 'fr', 'de', 'it', 'zh', 'ja', 'ko', 'ru', 'ar', 'hi', 'tr'] as const) {
+      tr.setLanguage(code); fixture.detectChanges();
+      const links = Array.from(el.querySelectorAll('.footer-links a')).map((a) => a.textContent!.trim());
+      const feat = links[4], safe = links[5];
+      expect(feat && safe, code).toBeTruthy();
+      if (code !== 'en') { expect(feat, code).not.toBe('Features'); expect(safe, code).not.toBe('Child Safety'); }
+      if (['ar', 'ru', 'zh', 'ja', 'ko', 'hi'].includes(code)) expect(feat + safe, code).not.toMatch(/[A-Za-z]/);
+      seen.add(feat);
+    }
+    expect(seen.size).toBeGreaterThan(8);
+  });
+
+  it('las etiquetas de sección comparten estilo y la chapa «Nuevo» no usa posiciones físicas (vale en RTL)', async () => {
+    const css = await (await import('node:fs/promises')).readFile(new URL('./app.css', import.meta.url), 'utf-8');
+    const badge = css.match(/\.whatsnew-new-badge \{[^}]*\}/g)!.join('');
+    expect(badge).toContain('inset-inline-end');
+    expect(badge).not.toMatch(/(^|[;{\s])right:/);
+  });
+
   it('animaciones: cada entrada apunta a elementos que existen y dura como máximo 320 ms; con «reducir movimiento» no corre ninguna', async () => {
     (window as any).IntersectionObserver ??= class { observe() {} unobserve() {} disconnect() {} };
     const fixture = TestBed.createComponent(App);

@@ -586,8 +586,8 @@
           <a routerLink="/terms">{{ t('footer.terms') }}</a>
           <a routerLink="/privacy">{{ t('footer.privacy') }}</a>
           <a routerLink="/moderation-policy">{{ t('footer.moderation') }}</a>
-          <a routerLink="/features">{{ getCurrentLanguage() === 'es' ? 'Funciones' : 'Features' }}</a>
-          <a routerLink="/safety-standards">{{ getCurrentLanguage() === 'es' ? 'Seguridad infantil' : 'Child Safety' }}</a>
+          <a routerLink="/features">{{ t('footer.features') }}</a>
+          <a routerLink="/safety-standards">{{ t('footer.safety') }}</a>
           @if (analytics.enabled) { <button type="button" class="footer-prefs" (click)="analytics.openPreferences()">{{ prefsLabel() }}</button> }
         </div>
         <div class="footer-copyright">
