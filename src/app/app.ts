@@ -1,5 +1,6 @@
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { LottieDirective } from './ui/lottie/lottie.directive';
+import { UiIconComponent } from './ui/atoms/ui-icon.component';
 import { androidTesterLink, betaCards } from './ui/lottie/beta-links';
 import { ANDROID_REQUEST_URL, ANDROID_SITE_MODE } from './pages/android/android-mode';
 import { Component, inject, signal, computed, effect, OnInit, OnDestroy, AfterViewInit, Inject, PLATFORM_ID } from '@angular/core';
@@ -18,7 +19,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 @Component({
   selector: 'app-root',
-  imports: [CommonModule, RouterModule, CoachWidgetComponent, LottieDirective],
+  imports: [CommonModule, RouterModule, CoachWidgetComponent, LottieDirective, UiIconComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -47,6 +48,26 @@ export class App implements OnInit, OnDestroy, AfterViewInit {
     ? { title: 'beta.both_title', sub: 'beta.both_sub' }
     : this.androidUrl ? { title: this.androidAsk && !this.androidTester ? 'android.ask.t' : 'beta.ad_title', sub: this.androidTester && this.androidAsk ? 'beta.btn_and_test' : this.androidAsk ? 'beta.ad_sub_ask' : 'beta.ad_sub' } : { title: 'beta.tf_title', sub: 'beta.tf_sub' };
   protected readonly betaOthers = this.beta.filter((c) => c.key !== 'testflight' && c.key !== 'appDistribution' && !(c.key === 'googlePlay' && c.href?.includes('/apps/testing/')));
+  /** «Lo más reciente»: las tres primeras van destacadas, el resto en la lista compacta. `isNew` conserva la chapa que ya tenían. */
+  protected readonly news: { key: string; icon: string; isNew?: boolean }[] = [
+    { key: 'matchmaker', icon: 'heart', isNew: true },
+    { key: 'verified', icon: 'check-circle', isNew: true },
+    { key: 'multiverse', icon: 'layers' },
+    { key: 'coach', icon: 'chat' },
+    { key: 'venuepanel', icon: 'users' },
+    { key: 'language', icon: 'globe' },
+    { key: 'rehearse', icon: 'repeat' },
+    { key: 'security', icon: 'lock' },
+    { key: 'polish', icon: 'sliders' },
+    { key: 'scorecard', icon: 'bar-chart' },
+    { key: 'wingperson', icon: 'send' },
+    { key: 'blueprint', icon: 'map' },
+    { key: 'instantscroll', icon: 'zap', isNew: true },
+    { key: 'newconvo', icon: 'sparkle', isNew: true },
+    { key: 'phonecountry', icon: 'phone', isNew: true },
+  ];
+  protected readonly newsFeatured = this.news.slice(0, 3);
+  protected readonly newsRest = this.news.slice(3);
   protected readonly mobileMenuOpen = signal(false);
   protected readonly legalAge = signal(18);
   // R(SEO): track the current route so the homepage <main> renders by ROUTE (always in the
@@ -212,202 +233,32 @@ export class App implements OnInit, OnDestroy, AfterViewInit {
         window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     this.gsapCtx = gsap.context(() => {
-      // 1. Hero Timeline — coordinated entrance
-      const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      heroTl
-        .from('.logo-container', { scale: 0, opacity: 0, duration: 0.8, ease: 'back.out(1.7)' })
-        .from('.hero-section h1', { y: 40, opacity: 0, duration: 0.7 }, '-=0.3')
-        .from('.tagline', { y: 30, opacity: 0, duration: 0.6 }, '-=0.3')
-        .from('.sub-tagline', { y: 30, opacity: 0, duration: 0.6 }, '-=0.4')
-        .from('.download-buttons', { y: 20, opacity: 0, scale: 0.95, duration: 0.6 }, '-=0.3')
-        .from('.hero-carousel', { y: 30, opacity: 0, duration: 0.8 }, '-=0.3');
+      // Microanimaciones discretas (≤ 320 ms, solo transform/opacity). `clearProps` devuelve cada elemento a su
+      // estado natural al terminar, así el reposo es idéntico al de «reducir movimiento» (que ni siquiera llega aquí).
+      const base = { y: 16, opacity: 0, duration: 0.32, ease: 'power2.out', stagger: 0.06, clearProps: 'transform,opacity' };
+      const reveal = (targets: string, trigger: string, extra: gsap.TweenVars = {}) =>
+        gsap.from(targets, { ...base, scrollTrigger: { trigger, start: 'top 88%', once: true }, ...extra });
 
-      // 2. ScrollTrigger — Coach section reveal
-      gsap.from('.coach-section-inner', {
-        scrollTrigger: {
-          trigger: '.coach-section',
-          start: 'top 80%',
-          toggleActions: 'play none none none',
-        },
-        y: 60,
-        opacity: 0,
-        duration: 1,
-        ease: 'power2.out',
-      });
+      // 1. Entrada del hero: una sola secuencia corta.
+      gsap.from(
+        '.hero-eyebrow, .hero-section h1, .hero-text .tagline, .hero-text .sub-tagline, .hero-cta-coach, .hero-trust, .download-buttons, .hero-carousel',
+        { ...base, stagger: 0.05 },
+      );
 
-      // Coach phones — enter from sides
-      gsap.from('.coach-phone-mockup', {
-        scrollTrigger: {
-          trigger: '.coach-section',
-          start: 'top 75%',
-        },
-        x: -80,
-        opacity: 0,
-        duration: 1,
-        ease: 'power2.out',
+      // 2. Secciones: cabecera y tarjetas aparecen al entrar en pantalla.
+      reveal('.trust-stat', '.trust-band');
+      reveal('.how-step', '.how-steps');
+      reveal('.philosophy-header, .philosophy-card', '.philosophy-section');
+      reveal('.coach-feature-item', '.coach-features-list');
+      reveal('.dual-phones > *', '.coach-section-visual');
+      gsap.from('.chat-phone .chat-row', {
+        scrollTrigger: { trigger: '.chat-phone', start: 'top 75%', once: true },
+        y: 8, opacity: 0, duration: 0.24, stagger: 0.1, delay: 0.2, ease: 'power2.out', clearProps: 'transform,opacity',
       });
-
-      gsap.from('.chat-phone', {
-        scrollTrigger: {
-          trigger: '.coach-section',
-          start: 'top 75%',
-        },
-        x: 80,
-        opacity: 0,
-        duration: 1,
-        delay: 0.2,
-        ease: 'power2.out',
-      });
-
-      // Coach features list — stagger
-      gsap.from('.coach-feature-item', {
-        scrollTrigger: {
-          trigger: '.coach-features-list',
-          start: 'top 85%',
-        },
-        y: 25,
-        opacity: 0,
-        duration: 0.5,
-        stagger: 0.15,
-        ease: 'power2.out',
-      });
-
-      // Chat-bubble cascade — the phone mockup's conversation feels "alive"
-      // by fading in each message sequentially when the coach section enters
-      // the viewport. Directional offset: sent bubbles slide in from the
-      // right, received from the left — mirrors a real message arrival.
-      gsap.from('.chat-phone .chat-row.chat-sent', {
-        scrollTrigger: {
-          trigger: '.chat-phone',
-          start: 'top 70%',
-        },
-        x: 24,
-        opacity: 0,
-        duration: 0.45,
-        stagger: 0.18,
-        delay: 0.35,
-        ease: 'power2.out',
-      });
-      gsap.from('.chat-phone .chat-row.chat-received', {
-        scrollTrigger: {
-          trigger: '.chat-phone',
-          start: 'top 70%',
-        },
-        x: -24,
-        opacity: 0,
-        duration: 0.45,
-        stagger: 0.18,
-        delay: 0.55, // slightly after sent so the conversation builds naturally
-        ease: 'power2.out',
-      });
-      // AI chemistry panel pops in last
-      gsap.from('.chat-phone .chat-ai-panel', {
-        scrollTrigger: {
-          trigger: '.chat-phone',
-          start: 'top 65%',
-        },
-        y: 20,
-        opacity: 0,
-        duration: 0.5,
-        delay: 1.4,
-        ease: 'back.out(1.5)',
-      });
-
-      // 3. ScrollTrigger — Features cards stagger
-      gsap.from('.feature-card', {
-        scrollTrigger: {
-          trigger: '.features-grid',
-          start: 'top 80%',
-        },
-        // Tight, cohesive entrance (Emil: stagger 30–80ms, small offset). A 200ms
-        // stagger + 50px offset read as a "staircase / misaligned" mid-scroll. clearProps
-        // strips GSAP's inline transform on finish so the rest state is perfectly aligned
-        // and the CSS :hover lift works (inline transform would otherwise beat the rule).
-        y: 24,
-        opacity: 0,
-        scale: 0.97,
-        duration: 0.5,
-        stagger: 0.08,
-        ease: 'power2.out',
-        clearProps: 'transform',
-      });
-
-      // 3b. ScrollTrigger — What's New section reveal
-      gsap.from('.whatsnew-header', {
-        scrollTrigger: {
-          trigger: '.whatsnew-section',
-          start: 'top 85%',
-        },
-        y: 40,
-        opacity: 0,
-        duration: 0.8,
-        ease: 'power2.out',
-      });
-      gsap.from('.whatsnew-card', {
-        scrollTrigger: {
-          trigger: '.whatsnew-grid',
-          start: 'top 85%',
-        },
-        y: 24,
-        opacity: 0,
-        scale: 0.97,
-        duration: 0.5,
-        stagger: 0.08,
-        ease: 'power2.out',
-        clearProps: 'transform',
-      });
-
-      // 3c. ScrollTrigger — "Why we're different" manifesto reveal. Own trigger
-      // (.philosophy-grid) so it animates independently of the What's New grid that
-      // lives further down the page — sharing the .whatsnew-* selector would pin these
-      // cards at opacity:0 until the lower section scrolled in.
-      gsap.from('.philosophy-header', {
-        scrollTrigger: {
-          trigger: '.philosophy-section',
-          start: 'top 85%',
-        },
-        y: 40,
-        opacity: 0,
-        duration: 0.8,
-        ease: 'power2.out',
-      });
-      gsap.from('.philosophy-card', {
-        scrollTrigger: {
-          trigger: '.philosophy-grid',
-          start: 'top 85%',
-        },
-        y: 24,
-        opacity: 0,
-        scale: 0.97,
-        duration: 0.5,
-        stagger: 0.08,
-        ease: 'power2.out',
-        clearProps: 'transform',
-      });
-
-      // 4. Parallax — Hero section subtle
-      gsap.to('.hero-section', {
-        scrollTrigger: {
-          trigger: '.hero-section',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-        backgroundPositionY: '30%',
-        ease: 'none',
-      });
-
-      // 5. Footer reveal
-      gsap.from('.footer-content', {
-        scrollTrigger: {
-          trigger: 'footer',
-          start: 'top 90%',
-        },
-        y: 30,
-        opacity: 0,
-        duration: 0.8,
-        ease: 'power2.out',
-      });
+      reveal('.feature-card', '.features-grid');
+      reveal('.whatsnew-header, .whatsnew-card', '.whatsnew-section');
+      reveal('.beta-inner > *', '.beta-section');
+      reveal('.footer-content', 'footer', { stagger: 0 });
     });
 
     // 6. Carousel auto-play when visible

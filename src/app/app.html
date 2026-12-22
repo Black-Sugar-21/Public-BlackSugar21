@@ -11,17 +11,18 @@
        covers it until the visitor verifies; it no longer removes content from the DOM. -->
   <main class="main-content" *ngIf="isHomeRoute()">
 
-    <header class="bumble-toolbar">
+    <header class="bumble-toolbar" (keydown.escape)="closeMobileMenu()">
       <div class="toolbar-content">
         <a routerLink="/" class="toolbar-logo" (click)="closeMobileMenu()">
           <img src="logo-21.png" alt="Black Sugar 21" width="35" height="35" />
           <span class="toolbar-brand">Black Sugar <span>21</span></span>
         </a>
-        <nav class="toolbar-nav">
-          <a routerLink="/" class="nav-item">{{ t('nav.date') }}</a>
-          <a routerLink="/moderation-policy" class="nav-item">{{ t('footer.moderation') }}</a>
-          <a routerLink="/terms" class="nav-item">{{ t('nav.terms') }}</a>
-          <a routerLink="/privacy" class="nav-item">{{ t('nav.privacy') }}</a>
+        <nav class="toolbar-nav" [attr.aria-label]="t('nav.sections')">
+          <a href="#how-it-works" class="nav-item">{{ t('how.title') }}</a>
+          <a href="#coach" class="nav-item">{{ t('features.coach.title') }}</a>
+          <a href="#whatsnew" class="nav-item">{{ t('nav.news') }}</a>
+          <a href="#beta" class="nav-item">{{ t('beta.title') }}</a>
+          <a href="#faq" class="nav-item">{{ t('nav.faq') }}</a>
         </nav>
         <!-- Language selector — auto-detected on entry, elegant dropdown to change (13 idiomas). -->
         <div class="lang-dropdown" [class.open]="langMenuOpen()">
@@ -73,37 +74,25 @@
           </div>
         }
         <!-- Mobile Menu Button -->
-        <div class="mobile-menu-btn" (click)="toggleMobileMenu()" (keydown.enter)="toggleMobileMenu()" (keydown.space)="toggleMobileMenu(); $event.preventDefault()" [class.active]="mobileMenuOpen()"
-             role="button" tabindex="0"
-             [attr.aria-expanded]="mobileMenuOpen()"
+        <button type="button" class="mobile-menu-btn" (click)="toggleMobileMenu()" [class.active]="mobileMenuOpen()"
+             aria-controls="mobile-menu" [attr.aria-expanded]="mobileMenuOpen()"
              [attr.aria-label]="getCurrentLanguage() === 'es' ? 'Abrir menú' : 'Open menu'">
           <span></span>
           <span></span>
           <span></span>
-        </div>
+        </button>
       </div>
 
       <!-- Mobile Menu Overlay -->
       <div class="mobile-menu-overlay" *ngIf="mobileMenuOpen()" (click)="closeMobileMenu()"></div>
       
       <!-- Mobile Menu -->
-      <nav class="mobile-menu" [class.open]="mobileMenuOpen()">
-        <a routerLink="/" class="mobile-nav-item" (click)="closeMobileMenu()">
-          <span class="mobile-nav-icon">🏠</span>
-          {{ t('nav.date') }}
-        </a>
-        <a routerLink="/moderation-policy" class="mobile-nav-item" (click)="closeMobileMenu()">
-          <span class="mobile-nav-icon">🛡️</span>
-          {{ t('footer.moderation') }}
-        </a>
-        <a routerLink="/terms" class="mobile-nav-item" (click)="closeMobileMenu()">
-          <span class="mobile-nav-icon">📋</span>
-          {{ t('nav.terms') }}
-        </a>
-        <a routerLink="/privacy" class="mobile-nav-item" (click)="closeMobileMenu()">
-          <span class="mobile-nav-icon">🔒</span>
-          {{ t('nav.privacy') }}
-        </a>
+      <nav class="mobile-menu" id="mobile-menu" [class.open]="mobileMenuOpen()" [attr.inert]="mobileMenuOpen() ? null : ''" [attr.aria-label]="t('nav.sections')">
+        <a href="#how-it-works" class="mobile-nav-item" (click)="closeMobileMenu()">{{ t('how.title') }}</a>
+        <a href="#coach" class="mobile-nav-item" (click)="closeMobileMenu()">{{ t('features.coach.title') }}</a>
+        <a href="#whatsnew" class="mobile-nav-item" (click)="closeMobileMenu()">{{ t('nav.news') }}</a>
+        <a href="#beta" class="mobile-nav-item" (click)="closeMobileMenu()">{{ t('beta.title') }}</a>
+        <a href="#faq" class="mobile-nav-item" (click)="closeMobileMenu()">{{ t('nav.faq') }}</a>
         <div class="mobile-menu-divider"></div>
         <div class="mobile-lang-grid">
           @for (l of languages; track l.code) {
@@ -118,10 +107,6 @@
     <section id="inicio" class="hero-section">
       <div class="hero-content">
        <div class="hero-text">
-        <div class="logo-container animate-in delay-1">
-          <img src="logo-21.png" alt="Black Sugar 21" width="200" height="200" fetchpriority="high" />
-        </div>
-
         <span class="hero-eyebrow animate-in delay-1"><span class="hero-spark lot-host" aria-hidden="true"><span class="hero-cta-spark">✦</span><span appLottie="lottie/hero-spark.json" [lottieLoop]="true"></span></span> {{ t('hero.eyebrow') }}</span>
         <h1 class="animate-in delay-2">{{ t('hero.title') }}</h1>
         <p class="tagline animate-in delay-3">{{ t('hero.tagline') }}</p>
@@ -129,7 +114,7 @@
 
         <!-- Primary CTA: the AI Coach itself is the hero — try it right here, free. -->
         <button type="button" class="hero-cta-coach animate-in delay-3" (click)="openCoach()">
-          <span class="hero-cta-spark">✦</span> {{ t('hero.tryCoach') }}
+          <ui-icon class="hero-cta-spark" name="sparkle" /> {{ t('hero.tryCoach') }}
         </button>
 
         <!-- Trust micro-chips: instant credibility under the CTA -->
@@ -206,25 +191,25 @@
     <section class="trust-band" [attr.aria-label]="t('trust.why')">
       <div class="trust-band-inner animate-in delay-1">
         <div class="trust-stat">
-          <span class="trust-stat-icon">✦</span>
+          <ui-icon class="trust-stat-icon" name="sparkle" />
           <span class="trust-stat-num">6</span>
           <span class="trust-stat-label">{{ t('trust.agents') }}</span>
         </div>
         <div class="trust-divider"></div>
         <div class="trust-stat">
-          <span class="trust-stat-icon">📚</span>
+          <ui-icon class="trust-stat-icon" name="book" />
           <span class="trust-stat-num">368+</span>
           <span class="trust-stat-label">{{ t('trust.studies') }}</span>
         </div>
         <div class="trust-divider"></div>
         <div class="trust-stat">
-          <span class="trust-stat-icon">🌍</span>
+          <ui-icon class="trust-stat-icon" name="globe" />
           <span class="trust-stat-num">13</span>
           <span class="trust-stat-label">{{ t('trust.languages') }}</span>
         </div>
         <div class="trust-divider"></div>
         <div class="trust-stat">
-          <span class="trust-stat-icon">🔒</span>
+          <ui-icon class="trust-stat-icon" name="lock" />
           <span class="trust-stat-num">{{ t('trust.private') }}</span>
           <span class="trust-stat-label">{{ t('trust.safe') }}</span>
         </div>
@@ -275,17 +260,17 @@
       </div>
       <div class="philosophy-grid">
         <div class="philosophy-card glass-panel animate-in delay-2">
-          <div class="philosophy-icon">🎯</div>
+          <ui-icon class="philosophy-icon" name="target" />
           <h3>{{ t('why.pillar1.title') }}</h3>
           <p>{{ t('why.pillar1.desc') }}</p>
         </div>
         <div class="philosophy-card glass-panel animate-in delay-3">
-          <div class="philosophy-icon">🌱</div>
+          <ui-icon class="philosophy-icon" name="leaf" />
           <h3>{{ t('why.pillar2.title') }}</h3>
           <p>{{ t('why.pillar2.desc') }}</p>
         </div>
         <div class="philosophy-card glass-panel philosophy-card--accent animate-in delay-4">
-          <div class="philosophy-icon">🤝</div>
+          <ui-icon class="philosophy-icon" name="link" />
           <h3>{{ t('why.pillar3.title') }}</h3>
           <p>{{ t('why.pillar3.desc') }}</p>
         </div>
@@ -302,28 +287,28 @@
 
           <div class="coach-features-list">
             <div class="coach-feature-item">
-              <div class="coach-feature-icon">💬</div>
+              <ui-icon class="coach-feature-icon" name="chat" />
               <div>
                 <h3>{{ t('coach.feature1.title') }}</h3>
                 <p>{{ t('coach.feature1.desc') }}</p>
               </div>
             </div>
             <div class="coach-feature-item">
-              <div class="coach-feature-icon">📍</div>
+              <ui-icon class="coach-feature-icon" name="pin" />
               <div>
                 <h3>{{ t('coach.feature2.title') }}</h3>
                 <p>{{ t('coach.feature2.desc') }}</p>
               </div>
             </div>
             <div class="coach-feature-item">
-              <div class="coach-feature-icon">💡</div>
+              <ui-icon class="coach-feature-icon" name="bulb" />
               <div>
                 <h3>{{ t('coach.feature3.title') }}</h3>
                 <p>{{ t('coach.feature3.desc') }}</p>
               </div>
             </div>
             <div class="coach-feature-item">
-              <div class="coach-feature-icon">❤️</div>
+              <ui-icon class="coach-feature-icon" name="heart" />
               <div>
                 <h3>{{ t('coach.feature4.title') }}</h3>
                 <p>{{ t('coach.feature4.desc') }}</p>
@@ -332,7 +317,7 @@
           </div>
 
           <button type="button" class="hero-cta-coach" (click)="openCoach()">
-            <span class="hero-cta-spark">✦</span> {{ t('hero.tryCoach') }}
+            <ui-icon class="hero-cta-spark" name="sparkle" /> {{ t('hero.tryCoach') }}
           </button>
           <div class="coach-cta-buttons secondary">
             <span class="also-on-label">{{ t('beta.label') }}</span>
@@ -437,8 +422,8 @@
                   ? '"Busco algo real, con alguien que no tenga miedo de decir lo que quiere... como tú 😉"'
                   : '"Looking for something real, with someone not afraid to say what they want... like you 😉"' }}</div>
                 <div class="chat-ai-actions">
-                  <button class="chat-btn-copy">📋 {{ getCurrentLanguage() === 'es' ? 'Copiar' : 'Copy' }}</button>
-                  <button class="chat-btn-use">{{ getCurrentLanguage() === 'es' ? 'Usar' : 'Use' }}</button>
+                  <span class="chat-btn-copy" aria-hidden="true">📋 {{ getCurrentLanguage() === 'es' ? 'Copiar' : 'Copy' }}</span>
+                  <span class="chat-btn-use" aria-hidden="true">{{ getCurrentLanguage() === 'es' ? 'Usar' : 'Use' }}</span>
                 </div>
               </div>
             </div>
@@ -458,17 +443,17 @@
     <section class="features-section">
       <div class="features-grid">
         <div class="feature-card glass-panel animate-in delay-2">
-          <div class="feature-icon">📸</div>
+          <ui-icon class="feature-icon" name="camera" />
           <h3>{{ t('features.stories.title') }}</h3>
           <p>{{ t('features.stories.desc') }}</p>
         </div>
         <div class="feature-card glass-panel animate-in delay-3">
-          <div class="feature-icon">✨</div>
+          <ui-icon class="feature-icon" name="sparkle" />
           <h3>{{ t('features.connections.title') }}</h3>
           <p>{{ t('features.connections.desc') }}</p>
         </div>
         <div class="feature-card glass-panel animate-in delay-4 feature-card--coach">
-          <div class="feature-icon">🧠</div>
+          <ui-icon class="feature-icon" name="users" />
           <h3>{{ t('features.coach.title') }}</h3>
           <p>{{ t('features.coach.desc') }}</p>
         </div>
@@ -482,89 +467,35 @@
         <h2 class="whatsnew-title">{{ t('whatsnew.title') }}</h2>
         <p class="whatsnew-subtitle">{{ t('whatsnew.subtitle') }}</p>
       </div>
+      <!-- Jerarquía: tres destacadas arriba y el resto en una lista compacta desplegable (todo sigue en el HTML). -->
       <div class="whatsnew-grid">
-        <div class="whatsnew-card glass-panel animate-in delay-2">
-          <div class="whatsnew-new-badge">{{ getCurrentLanguage() === 'es' ? 'Nuevo' : 'New' }}</div>
-          <div class="whatsnew-icon">💘</div>
-          <h3>{{ t('whatsnew.matchmaker.title') }}</h3>
-          <p>{{ t('whatsnew.matchmaker.desc') }}</p>
-        </div>
-        <div class="whatsnew-card glass-panel animate-in delay-2">
-          <div class="whatsnew-new-badge">{{ getCurrentLanguage() === 'es' ? 'Nuevo' : 'New' }}</div>
-          <div class="whatsnew-icon">✓</div>
-          <h3>{{ t('whatsnew.verified.title') }}</h3>
-          <p>{{ t('whatsnew.verified.desc') }}</p>
-        </div>
-        <div class="whatsnew-card glass-panel animate-in delay-2">
-          <div class="whatsnew-icon">🌌</div>
-          <h3>{{ t('whatsnew.multiverse.title') }}</h3>
-          <p>{{ t('whatsnew.multiverse.desc') }}</p>
-        </div>
-        <div class="whatsnew-card glass-panel animate-in delay-2">
-          <div class="whatsnew-icon">💬</div>
-          <h3>{{ t('whatsnew.coach.title') }}</h3>
-          <p>{{ t('whatsnew.coach.desc') }}</p>
-        </div>
-        <div class="whatsnew-card glass-panel animate-in delay-2">
-          <div class="whatsnew-icon">🧠</div>
-          <h3>{{ t('whatsnew.venuepanel.title') }}</h3>
-          <p>{{ t('whatsnew.venuepanel.desc') }}</p>
-        </div>
-        <div class="whatsnew-card glass-panel animate-in delay-3">
-          <div class="whatsnew-icon">🌍</div>
-          <h3>{{ t('whatsnew.language.title') }}</h3>
-          <p>{{ t('whatsnew.language.desc') }}</p>
-        </div>
-        <div class="whatsnew-card glass-panel animate-in delay-3">
-          <div class="whatsnew-icon">🎭</div>
-          <h3>{{ t('whatsnew.rehearse.title') }}</h3>
-          <p>{{ t('whatsnew.rehearse.desc') }}</p>
-        </div>
-        <div class="whatsnew-card glass-panel animate-in delay-3">
-          <div class="whatsnew-icon">🔒</div>
-          <h3>{{ t('whatsnew.security.title') }}</h3>
-          <p>{{ t('whatsnew.security.desc') }}</p>
-        </div>
-        <div class="whatsnew-card glass-panel animate-in delay-4">
-          <div class="whatsnew-icon">🎨</div>
-          <h3>{{ t('whatsnew.polish.title') }}</h3>
-          <p>{{ t('whatsnew.polish.desc') }}</p>
-        </div>
-        <div class="whatsnew-card glass-panel animate-in delay-4">
-          <div class="whatsnew-icon">📊</div>
-          <h3>{{ t('whatsnew.scorecard.title') }}</h3>
-          <p>{{ t('whatsnew.scorecard.desc') }}</p>
-        </div>
-        <div class="whatsnew-card glass-panel animate-in delay-4">
-          <div class="whatsnew-icon">🪽</div>
-          <h3>{{ t('whatsnew.wingperson.title') }}</h3>
-          <p>{{ t('whatsnew.wingperson.desc') }}</p>
-        </div>
-        <div class="whatsnew-card glass-panel animate-in delay-4">
-          <div class="whatsnew-icon">🗺️</div>
-          <h3>{{ t('whatsnew.blueprint.title') }}</h3>
-          <p>{{ t('whatsnew.blueprint.desc') }}</p>
-        </div>
-        <!-- ── Nuevas mejoras 2026-06 ── -->
-        <div class="whatsnew-card glass-panel animate-in delay-4 whatsnew-card--new">
-          <div class="whatsnew-new-badge">{{ getCurrentLanguage() === 'es' ? 'Nuevo' : 'New' }}</div>
-          <div class="whatsnew-icon">⚡</div>
-          <h3>{{ t('whatsnew.instantscroll.title') }}</h3>
-          <p>{{ t('whatsnew.instantscroll.desc') }}</p>
-        </div>
-        <div class="whatsnew-card glass-panel animate-in delay-4 whatsnew-card--new">
-          <div class="whatsnew-new-badge">{{ getCurrentLanguage() === 'es' ? 'Nuevo' : 'New' }}</div>
-          <div class="whatsnew-icon">✦</div>
-          <h3>{{ t('whatsnew.newconvo.title') }}</h3>
-          <p>{{ t('whatsnew.newconvo.desc') }}</p>
-        </div>
-        <div class="whatsnew-card glass-panel animate-in delay-4 whatsnew-card--new">
-          <div class="whatsnew-new-badge">{{ getCurrentLanguage() === 'es' ? 'Nuevo' : 'New' }}</div>
-          <div class="whatsnew-icon">🌐</div>
-          <h3>{{ t('whatsnew.phonecountry.title') }}</h3>
-          <p>{{ t('whatsnew.phonecountry.desc') }}</p>
-        </div>
+        @for (n of newsFeatured; track n.key) {
+          <article class="whatsnew-card glass-panel">
+            @if (n.isNew) { <span class="whatsnew-new-badge">{{ t('whatsnew.new') }}</span> }
+            <ui-icon class="whatsnew-icon" [name]="n.icon" />
+            <h3>{{ t('whatsnew.' + n.key + '.title') }}</h3>
+            <p>{{ t('whatsnew.' + n.key + '.desc') }}</p>
+          </article>
+        }
       </div>
+      <details class="whatsnew-more">
+        <summary class="whatsnew-more-toggle">
+          <span class="whatsnew-more-closed">{{ t('whatsnew.more') }}</span>
+          <span class="whatsnew-more-open">{{ t('whatsnew.less') }}</span>
+          <ui-icon class="whatsnew-more-chevron" name="chevron-down" />
+        </summary>
+        <ul class="whatsnew-list">
+          @for (n of newsRest; track n.key) {
+            <li class="whatsnew-item">
+              <ui-icon class="whatsnew-item-icon" [name]="n.icon" />
+              <div class="whatsnew-item-body">
+                <h3>{{ t('whatsnew.' + n.key + '.title') }} @if (n.isNew) { <span class="whatsnew-new-badge whatsnew-new-badge--inline">{{ t('whatsnew.new') }}</span> }</h3>
+                <p>{{ t('whatsnew.' + n.key + '.desc') }}</p>
+              </div>
+            </li>
+          }
+        </ul>
+      </details>
     </section>
 
     <!-- FAQ section — visible content matches FAQPage structured data for SEO -->
@@ -655,8 +586,8 @@
           <a routerLink="/terms">{{ t('footer.terms') }}</a>
           <a routerLink="/privacy">{{ t('footer.privacy') }}</a>
           <a routerLink="/moderation-policy">{{ t('footer.moderation') }}</a>
-          <a routerLink="/features">{{ getCurrentLanguage() === 'es' ? 'Funciones' : 'Features' }}</a>
-          <a routerLink="/safety-standards">{{ getCurrentLanguage() === 'es' ? 'Seguridad infantil' : 'Child Safety' }}</a>
+          <a routerLink="/features">{{ t('footer.features') }}</a>
+          <a routerLink="/safety-standards">{{ t('footer.safety') }}</a>
           @if (analytics.enabled) { <button type="button" class="footer-prefs" (click)="analytics.openPreferences()">{{ prefsLabel() }}</button> }
         </div>
         <div class="footer-copyright">
