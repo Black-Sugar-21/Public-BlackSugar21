@@ -195,8 +195,11 @@ describe('App', () => {
   });
 
   it('las etiquetas de sección comparten estilo y la chapa «Nuevo» no usa posiciones físicas (vale en RTL)', async () => {
-    const css = await (await import('node:fs/promises')).readFile(new URL('./app.css', import.meta.url), 'utf-8');
-    const badge = css.match(/\.whatsnew-new-badge \{[^}]*\}/g)!.join('');
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const css = Array.from(document.querySelectorAll('style')).map((s) => s.textContent ?? '').join('\n');
+    const badge = (css.match(/\.whatsnew-new-badge[^{]*\{[^}]*\}/g) ?? []).join('');
+    expect(badge).not.toBe('');
     expect(badge).toContain('inset-inline-end');
     expect(badge).not.toMatch(/(^|[;{\s])right:/);
   });
