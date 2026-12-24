@@ -50,6 +50,24 @@ describe('App', () => {
     expect(compiled.querySelector('h1')?.textContent).toContain('Your Personal AI Coach.');
   });
 
+  it('portada «Salgo hoy»: con el interruptor encendido reemplaza el hero y deja un solo h1', async () => {
+    const fixture = TestBed.createComponent(App);
+    (fixture.componentInstance as any).salgoHoy = true;
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('app-salgo-hoy-portada')).toBeTruthy();
+    expect(el.querySelector('.hero-section')).toBeNull();
+    expect(el.querySelectorAll('h1').length).toBe(1);
+  });
+
+  it('portada «Salgo hoy»: por defecto está apagada y se ve la portada actual', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('app-salgo-hoy-portada')).toBeNull();
+    expect(el.querySelector('.hero-section')).toBeTruthy();
+  });
+
   it('la tarjeta de la beta lleva el logo a la izquierda y el texto en dos líneas (plataforma y canal) en cada botón', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();

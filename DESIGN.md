@@ -161,6 +161,8 @@ Esta superficie es solo oscura: todos los tokens de color de abajo son del únic
 
 Títulos en Playfair Display, siempre dorados (`h1`-`h6`); texto en Outfit; ambas OFL y cargadas desde `index.html` (no por `@import`, por rendimiento). Todo en rem para respetar el tamaño de letra del usuario hasta 200 %.
 
+La portada «No deslices. Sal.» (detrás de `SALGO_HOY_PORTADA`) usa Bodoni Moda (OFL, `public/fonts/`) solo en títulos y solo en alfabetos latinos; en los demás idiomas cae a Playfair Display o a la letra del sistema. El avatar sin foto es «luz + inicial» (`src/app/ui/atoms/avatar-luz*`): tres colores estables por identificador y la inicial en Bodoni cursiva; nunca siluetas ni íconos de persona.
+
 ## Layout
 
 Espaciado en rem: 0,5, 1, 2, 4 y 8. En la ruta del Coach la página se bloquea y solo se desplaza el área de mensajes (`position: fixed` en el cuerpo, ya que iOS Safari ignora `overflow: hidden`). Objetivo táctil de 48 px; barra lateral y barra inferior en la web-app; responsive de teléfono a escritorio.

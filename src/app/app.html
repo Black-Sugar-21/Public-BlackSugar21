@@ -104,6 +104,9 @@
       </nav>
     </header>
 
+    @if (salgoHoy) {
+      <app-salgo-hoy-portada />
+    } @else {
     <section id="inicio" class="hero-section">
       <div class="hero-content">
        <div class="hero-text">
@@ -184,6 +187,7 @@
         </div>
       </div>
     </section>
+    }
 
     <!-- Trust / credibility band (ui-ux-pro-max: App Store landing needs social proof).
          Honest differentiators — NOT fake ratings — reinforcing the

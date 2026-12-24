@@ -14,12 +14,14 @@ import { FirebaseService } from './firebase.service';
 import { AnalyticsService } from './analytics.service';
 import { prefsLabel } from './analytics/prefs-label';
 import { CoachWidgetComponent } from './coach-widget.component';
+import { SalgoHoyPortadaComponent } from './pages/salgo-hoy/salgo-hoy-portada.component';
+import { SALGO_HOY_PORTADA } from './salgo-hoy.config';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 @Component({
   selector: 'app-root',
-  imports: [CommonModule, RouterModule, CoachWidgetComponent, LottieDirective, UiIconComponent],
+  imports: [CommonModule, RouterModule, CoachWidgetComponent, LottieDirective, UiIconComponent, SalgoHoyPortadaComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -28,6 +30,8 @@ export class App implements OnInit, OnDestroy, AfterViewInit {
   private gsapCtx: gsap.Context | null = null;
   private routerSub?: Subscription;
   protected readonly title = signal('Black Sugar 21');
+  /** Portada nueva «Salgo hoy»: apagada hasta que la función exista en las apps (salgo-hoy.config.ts). */
+  protected readonly salgoHoy = SALGO_HOY_PORTADA;
   protected readonly ageVerified = signal(false);
   /** «Prueba la beta»: one card per channel from src/beta-links.json (the ONLY place for store/tester links).
    *  null → no button, «Próximamente». The old App Store / Google Play badges pointed at listings that do not exist
