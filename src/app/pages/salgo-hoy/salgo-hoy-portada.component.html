@@ -1,0 +1,67 @@
+<section id="inicio" class="sh" [class.sh--bodoni]="bodoni()">
+  <div class="sh__hero">
+    <div class="sh__texto" data-reveal>
+      <p class="sh__kicker">{{ t('sh.kicker') }}</p>
+      <h1 class="sh__titulo">{{ t('sh.title') }}</h1>
+      <p class="sh__sub">{{ t('sh.sub') }}</p>
+      <div class="sh__acciones">
+        <a class="sh__cta" href="#beta">{{ t('sh.cta') }}</a>
+        <a class="sh__link" href="#sh-pasos">{{ t('sh.cta2') }}</a>
+      </div>
+    </div>
+
+    <figure class="sh__dial" data-reveal data-anillo>
+      <div class="sh__anillo">
+        <svg viewBox="0 0 200 200" role="img" [attr.aria-label]="t('sh.demo.alt')">
+          <defs>
+            <linearGradient id="sh-oro" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#F3D98A" />
+              <stop offset="1" stop-color="#CFA52E" />
+            </linearGradient>
+          </defs>
+          <circle cx="100" cy="100" r="84" fill="none" stroke="#2E1C40" stroke-width="8" />
+          <circle data-arco cx="100" cy="100" r="84" fill="none" stroke="url(#sh-oro)" stroke-width="8"
+                  stroke-linecap="round" [attr.stroke-dasharray]="largo + ' ' + largo"
+                  [style.strokeDashoffset]="restante" transform="rotate(-90 100 100)" />
+        </svg>
+        <span class="sh__centro" aria-hidden="true"><app-avatar-luz id="demo-c" nombre="C" [indicePaleta]="6" [tamano]="224" /></span>
+      </div>
+      <figcaption>{{ t('sh.demo.caption') }}</figcaption>
+      <div class="sh__luces" aria-hidden="true">
+        @for (l of luces; track l.n) {
+          <span class="sh__luz"><app-avatar-luz [id]="'demo-' + l.n" [nombre]="l.n" [indicePaleta]="l.p" [tamano]="44" /></span>
+        }
+      </div>
+    </figure>
+  </div>
+
+  <div class="sh__bloque" id="sh-pasos">
+    <h2 class="sh__h2" data-reveal>{{ t('sh.steps.title') }}</h2>
+    <ol class="sh__pasos">
+      @for (p of pasos; track p; let i = $index) {
+        <li class="sh__paso" data-reveal [style.--i]="i">
+          <span class="sh__num" aria-hidden="true">{{ i + 1 }}</span>
+          <h3>{{ t('sh.' + p + '.t') }}</h3>
+          <p>{{ t('sh.' + p + '.d') }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+
+  <div class="sh__bloque">
+    <h2 class="sh__h2" data-reveal>{{ t('sh.safe.title') }}</h2>
+    <ul class="sh__garantias">
+      @for (g of garantias; track g; let i = $index) {
+        <li class="sh__garantia" data-reveal [style.--i]="i">
+          <h3>{{ t('sh.' + g + '.t') }}</h3>
+          <p>{{ t('sh.' + g + '.d') }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <div class="sh__bloque sh__coach" data-reveal>
+    <h2 class="sh__h2">{{ t('sh.coach.title') }}</h2>
+    <p>{{ t('sh.coach.d') }}</p>
+  </div>
+</section>

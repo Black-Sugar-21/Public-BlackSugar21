@@ -1,4 +1,5 @@
 import { Injectable, signal } from '@angular/core';
+import { SALGO_HOY_TRANSLATIONS } from './pages/salgo-hoy/salgo-hoy.i18n';
 
 export type Language = 'es' | 'en' | 'pt' | 'fr' | 'de' | 'it' | 'ja' | 'zh' | 'ru' | 'ar' | 'hi' | 'ko' | 'tr';
 
@@ -43,6 +44,7 @@ export class TranslationService {
   private currentMonthEn = new Date().toLocaleDateString('en', { month: 'long', year: 'numeric' });
 
   private translations: Translations = {
+    ...SALGO_HOY_TRANSLATIONS,
     // Age Gate
     'age.title': {
       es: 'Black Sugar 21',
