@@ -123,6 +123,8 @@ const STORE_IOS = STORE_IOS_FALLBACK;
 const STORE_ANDROID = STORE_ANDROID_FALLBACK;
 const SITE = 'https://blacksugar21.com';
 
+const BETA_SHORT: Record<string, string> = { es: 'Beta', en: 'Beta', pt: 'Beta', fr: 'Bêta', de: 'Beta', it: 'Beta', ja: 'ベータ', ko: '베타', zh: '测试版', ar: 'تجريبي', hi: 'बीटा', ru: 'Бета', tr: 'Beta' };
+
 const I18N: Record<string, any> = {
   es: {
     outfitTitle: '¿Qué me pongo para esta cita?', outfitSub: 'Tu coach puede sugerirte un outfit con tu ropa', outfitCta: 'Sugerir outfit', outfitEmpty: 'Crea tu armario para recibir sugerencias de outfit', outfitOpen: 'Abrir Mi armario', outfitLoading: 'Armando outfits…', outfitErr: 'No se pudo sugerir el outfit, intenta de nuevo',
@@ -931,6 +933,8 @@ export class CoachWidgetComponent implements OnDestroy {
     return 'en';
   });
   t() { return I18N[this.lang()] || I18N['es']; }
+  /** Chapa corta del encabezado en pantallas angostas; el texto completo sigue en el DOM para lectores de pantalla. */
+  betaShort() { return BETA_SHORT[this.lang()] || 'Beta'; }
   // Free "taste" of the coach before nudging to the app. Generous: we never block — after FREE_TASTE
   // replies we show the download CTA, but the visitor can keep asking (the per-IP/hour backstop only
   // guards against abuse). The counter is a soft, attractive nudge.

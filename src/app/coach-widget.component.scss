@@ -66,7 +66,12 @@
       background:linear-gradient(180deg,rgba(212,175,55,0.08),transparent); }
     .cw-id { display:flex; align-items:center; gap:10px; } .cw-id .cw-spark { color:var(--cw-gold); font-size:20px; filter:drop-shadow(0 0 8px rgba(212,175,55,.5)); }
     .cw-id b { display:block; font-size:15px; color:var(--cw-text); }
-    .cw-demo { font-size:10.5px; color:var(--cw-gold); border:1px solid rgba(212,175,55,.4); border-radius:999px; padding:1px 7px; display:inline-flex; align-items:center; gap:5px; margin-top:2px; white-space:nowrap; }
+    .cw-demo { font-size:10.5px; color:var(--cw-gold); border:1px solid rgba(212,175,55,.4); border-radius:999px; padding:1px 7px; display:inline-flex; align-items:center; gap:5px; margin-top:2px; max-width:100%; box-sizing:border-box; line-height:1.25; overflow-wrap:normal; white-space:nowrap; }
+    /* Con poco ancho (320 px, letra grande, idiomas largos) la chapa baja a dos líneas en vez de desbordar y tapar los iconos de la derecha. */
+    .cw-demo-short { display:none; }
+    .cw-demo-full { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .cw-signin { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; min-width:44px; padding:0 14px; box-sizing:border-box; white-space:nowrap; }
+    .cw-signin svg { width:20px; height:20px; flex:none; }
     .cw-id { min-width:0; } .cw-id > div { min-width:0; } .cw-head-r { flex:none; }
     /* Live "online" indicator (ChatAI parity): pulsing green dot before the status label. */
     .cw-online-dot { width:6px; height:6px; border-radius:50%; background:#16DBA1; box-shadow:0 0 0 0 rgba(22,219,161,.6); animation:cwOnline 2s ease-in-out infinite; flex:none; }
@@ -498,3 +503,20 @@
   border:1px solid rgba(255,255,255,.25); background:none; color:inherit; }
 .cw-pd-like { border-color:transparent; background:linear-gradient(135deg,#e9ce6b,#d4af37); color:#1a1206; }
 @media (prefers-reduced-motion: reduce) { .cw-pd { animation:none; } .cw-pd-panel { animation:none; } }
+    /* ≤400 px: la cabecera mide lo mismo en todos los idiomas: título y chapa en una línea, sin estrella; «Iniciar sesión» pasa a icono de 44×44 con su nombre accesible. */
+    @media (max-width: 400px) {
+      .cw-head { padding:10px 12px; }
+      .cw-head-r { gap:2px; }
+      .cw-id { gap:0; } .cw-id > .cw-spark { display:none; }
+      .cw-id b, .cw-demo { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+      .cw-demo-full { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+      .cw-demo-short { display:inline; }
+      .cw-signin { padding:0; } .cw-signin-txt { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+      .cw-new, .cw-panel:not(.cw-embedded) .cw-new { min-width:44px; min-height:44px; justify-content:center; padding:0; }
+      .cw-x { min-width:44px; min-height:44px; }
+    }
+    /* Cabecera ampliada en pantalla mínima (320 px al 150 %): sin sitio para la chapa, queda el título; el estado sigue en el DOM. */
+    .cw-head { container-type:inline-size; }
+    @container (max-width: 230px) {
+      .cw-demo { position:absolute; width:1px; height:1px; padding:0; border:0; overflow:hidden; clip:rect(0 0 0 0); }
+    }

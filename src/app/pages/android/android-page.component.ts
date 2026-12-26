@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, signal, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, PLATFORM_ID, computed, effect, inject, signal, untracked } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { TranslationService } from '../../translation.service';
 import { SeoService } from '../../services/seo.service';
@@ -125,13 +126,14 @@ export class AndroidPageComponent {
       });
       inject(DestroyRef).onDestroy(() => (stale = true));
     }
-    // Vuelve la red: reintenta solo.
+    // Vuelve la red: reintenta solo. Solo en el navegador: al prerenderizar no existe `window`.
     const onOnline = () => {
       if (this.releaseState().status === 'offline') void this.loadRelease();
     };
-    window.addEventListener('online', onOnline);
+    const browser = isPlatformBrowser(inject(PLATFORM_ID));
+    if (browser) window.addEventListener('online', onOnline);
     inject(DestroyRef).onDestroy(() => {
-      window.removeEventListener('online', onOnline);
+      if (browser) window.removeEventListener('online', onOnline);
       clearTimeout(this.copiedTimer);
       this.loadId++;
     });

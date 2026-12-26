@@ -1,3 +1,4 @@
+import { PLATFORM_ID } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Title } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
@@ -164,6 +165,29 @@ describe('AndroidPageComponent · vistas', () => {
     expect(f.componentInstance.view()).toBe('ready');
     window.dispatchEvent(new Event('online')); // ya está lista: no vuelve a pedir
     expect(calls).toHaveBeenCalledTimes(2); // latest.json + HEAD, una sola vez
+  });
+
+  it('al prerenderizar (servidor) no toca `window`: no escucha «online» ni lo retira (ReferenceError al construir)', () => {
+    const add = vi.spyOn(window, 'addEventListener');
+    const remove = vi.spyOn(window, 'removeEventListener');
+    const env: AndroidEnv = { userAgent: '', maxTouchPoints: 0, online: () => true, origin: '', fetch: happy };
+    TestBed.configureTestingModule({ providers: [provideRouter([]), { provide: PLATFORM_ID, useValue: 'server' }, { provide: ANDROID_SITE_MODE, useValue: 'descarga' }, { provide: ANDROID_ENV, useValue: env }] });
+    const f = TestBed.createComponent(AndroidPageComponent); f.detectChanges();
+    f.destroy();
+    expect(add.mock.calls.filter(([t]) => t === 'online')).toHaveLength(0);
+    expect(remove.mock.calls.filter(([t]) => t === 'online')).toHaveLength(0);
+    add.mockRestore(); remove.mockRestore();
+  });
+
+  it('en el navegador escucha «online» y lo retira al destruirse (sin fuga)', () => {
+    const add = vi.spyOn(window, 'addEventListener');
+    const remove = vi.spyOn(window, 'removeEventListener');
+    const { f } = make();
+    const added = add.mock.calls.filter(([t]) => t === 'online').map(([, fn]) => fn);
+    expect(added).toHaveLength(1);
+    f.destroy();
+    expect(remove.mock.calls.filter(([t]) => t === 'online').map(([, fn]) => fn)).toEqual(added);
+    add.mockRestore(); remove.mockRestore();
   });
 
   it('el botón Reintentar de «sin conexión» vuelve a pedir', async () => {
